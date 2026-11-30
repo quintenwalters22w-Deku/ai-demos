@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Text Booking + No-Show Recovery — Fourth Avenue Fade Co. (Demo)</title>
+<meta name="description" content="Interactive demo: a client texts a barbershop to book, the assistant offers real open chairs, sends reminders, fills no-reply gaps from the waitlist and rebooks no-shows. Example content only.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the demo</a>
+<div class="demo-banner" role="note">Interactive demo. Fourth Avenue Fade Co. is a fictional example barbershop; every client, barber, review, rating, time slot, price and figure on this page is example content.</div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#"><span class="pole" aria-hidden="true"></span><span><b>Fourth Avenue Fade Co.</b><small>Example shop · Tucson, AZ</small></span></a>
+    <nav aria-label="Page">
+      <a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#calc">No-show math</a><a href="#faq">FAQ</a><a href="#contact" class="nav-cta">Get this</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">AI text booking · reminders · no-show recovery</p>
+      <h1>Every chair booked. <em>Every gap filled.</em></h1>
+      <p class="lede">Clients text your shop like they text a friend. The assistant books them into a real open chair, sends the confirmation and reminders, offers unconfirmed chairs to your waitlist, and politely rebooks the no-shows. You keep cutting.</p>
+      <div class="hero-cta"><a class="btn brass" href="#demo">Text the shop</a><a class="btn line" href="#calc">What no-shows cost you</a></div>
+      <ul class="hero-stats" aria-label="Example features">
+        <li><b>24/7</b><span>booking by text</span></li>
+        <li><b>24h + 2h</b><span>reminders with C / R replies</span></li>
+        <li><b>STOP</b><span>opt-out honored at every step</span></li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="mini-phone">
+        <div class="mp-top"><b>Fourth Ave Fade Co.</b><small>example</small></div>
+        <div class="mb cus">Got anything Sat for a fade?</div>
+        <div class="mb biz">Marco has 10 AM or 2 PM open Saturday. Want one?</div>
+        <div class="mb cus">2 PM 🙌</div>
+        <div class="mb biz">Booked! Reply C to confirm, R to reschedule.</div>
+      </div>
+      <div class="mini-board">
+        <p class="mbh">Saturday chairs <small>example</small></p>
+        <div class="mbg">
+          <span></span><span class="h">Marco</span><span class="h">Jess</span><span class="h">Dre</span>
+          <span class="t">10</span><i class="c"></i><i class="b"></i><i class="b"></i>
+          <span class="t">11</span><i class="b"></i><i class="o"></i><i class="b"></i>
+          <span class="t">12</span><i class="f"></i><i class="b"></i><i class="o"></i>
+          <span class="t">1</span><i class="o"></i><i class="b"></i><i class="r"></i>
+          <span class="t">2</span><i class="n"></i><i class="o"></i><i class="b"></i>
+        </div>
+        <p class="mbf"><span class="dot f"></span> gap filled from waitlist</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="demo-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Live demo</p>
+      <h2>Be the client. Watch the chair board.</h2>
+      <p>Pick who's texting, then tap the client's replies on the phone. The chair board, reminder timeline and owner dashboard update as it runs. Bookings stay on the board until you reset.</p>
+    </div>
+
+    <div class="controls">
+      <div class="scenarios" role="radiogroup" aria-label="Choose who is texting the shop">
+        <button class="scn" type="button" role="radio" aria-checked="false" data-s="new"><span aria-hidden="true">✂️</span><b>New client</b><small>Wants a fade Saturday</small></button>
+        <button class="scn" type="button" role="radio" aria-checked="false" data-s="regular"><span aria-hidden="true">💈</span><b>Regular</b><small>Rebook with Marco</small></button>
+        <button class="scn" type="button" role="radio" aria-checked="false" data-s="walkin"><span aria-hidden="true">🚶</span><b>Walk-in check</b><small>"Any chairs open now?"</small></button>
+        <button class="scn" type="button" role="radio" aria-checked="false" data-s="resched"><span aria-hidden="true">🔁</span><b>Reschedule</b><small>Move a Saturday cut</small></button>
+        <button class="scn" type="button" role="radio" aria-checked="false" data-s="spam"><span aria-hidden="true">🛡️</span><b>Sales / spam</b><small>Filter it out</small></button>
+      </div>
+      <div class="toggles">
+        <label class="speed"><input type="checkbox" id="fast"> Fast mode</label>
+        <button type="button" class="btn small dark" id="reset">Reset demo</button>
+        <span class="sim-clock" aria-live="off">Sim clock: <b id="simClock">Thu Dec 3, 4:12 PM</b></span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="phone-col">
+        <div class="phone" role="region" aria-label="Client's phone (simulated)">
+          <div class="ph-notch" aria-hidden="true"></div>
+          <div class="ph-top"><span class="ph-av" aria-hidden="true">FA</span><div><b>Fourth Ave Fade Co.</b><small id="phSub">Client's phone · simulated</small></div></div>
+          <ol class="thread" id="thread" aria-live="polite" aria-label="Text conversation">
+            <li class="ph-empty">Pick who's texting above to start a conversation.</li>
+          </ol>
+          <div class="replies" id="replies" role="group" aria-label="Choose the client's reply"></div>
+        </div>
+      </div>
+
+      <div class="mid-col">
+        <div class="card board-card">
+          <div class="card-h"><h3>Chair board · Sat Dec 5 <small>(example)</small></h3></div>
+          <div class="board-scroll">
+            <table class="board" id="board">
+              <caption class="sr">Example chair schedule for Saturday with three barbers</caption>
+              <thead><tr><th scope="col">Time</th><th scope="col">Marco<small>Fades</small></th><th scope="col">Jess<small>Shears + beards</small></th><th scope="col">Dre<small>Classic + kids</small></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <ul class="legend" aria-label="Board legend">
+            <li><i class="s-open"></i>Open</li><li><i class="s-base"></i>Booked</li><li><i class="s-new"></i>New / pending</li><li><i class="s-conf"></i>Confirmed</li><li><i class="s-risk"></i>At risk</li><li><i class="s-fill"></i>Waitlist fill</li><li><i class="s-noshow"></i>No-show</li><li><i class="s-done"></i>Done</li>
+          </ul>
+          <p class="waitlist">Waitlist (example): <span id="waitlist"></span></p>
+        </div>
+        <div class="card tl-card">
+          <div class="card-h"><h3>Reminder timeline</h3></div>
+          <ol class="timeline" id="timeline" aria-live="polite" aria-label="Booking and reminder timeline">
+            <li class="empty">Events show up here as the sim clock jumps ahead: confirmation, 24h and 2h reminders, waitlist offers, rebooks and review asks.</li>
+          </ol>
+        </div>
+      </div>
+
+      <aside class="dash" aria-label="Owner dashboard (example)">
+        <h3>Owner dashboard <small>(example)</small></h3>
+        <ul class="kpis">
+          <li><b id="kBook">0</b><span>booked by text</span></li>
+          <li><b id="kConf">0</b><span>confirmed</span></li>
+          <li><b id="kResch">0</b><span>rescheduled</span></li>
+          <li><b id="kFill">0</b><span>gaps filled from waitlist</span></li>
+          <li><b id="kNoShow">0</b><span>no-shows</span></li>
+          <li><b id="kRebook">0</b><span>no-shows rebooked</span></li>
+          <li><b id="kStop">0</b><span>opted out</span></li>
+          <li><b id="kSpam">0</b><span>spam filtered</span></li>
+          <li class="rev"><b id="kRev">$0</b><span>example recovered revenue</span></li>
+        </ul>
+        <h4>Activity feed</h4>
+        <ol class="feed" id="feed"><li class="empty">No activity yet.</li></ol>
+      </aside>
+    </div>
+    <p class="fine">Barbers, clients, slots, prices and revenue are example figures for illustration, not real results. "Recovered revenue" counts example tickets for chairs that would otherwise sit empty (waitlist fills, rebooked no-shows, saved reschedules).</p>
+  </div>
+</section>
+
+<section id="how" class="how">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">How it works</p><h2>Four steps, set up once</h2></div>
+    <ol class="steps">
+      <li><span>01</span><h3>Clients text to book</h3><p>New or regular, day or night. The assistant knows your barbers, services and hours, and only offers chairs that are actually open.</p></li>
+      <li><span>02</span><h3>It confirms and reminds</h3><p>A confirmation right away, then 24-hour and 2-hour reminders. Clients reply C to confirm or R to move it, no phone tag.</p></li>
+      <li><span>03</span><h3>Gaps get filled</h3><p>No reply? The chair is flagged at risk and offered to your waitlist. Reschedules reopen the old slot on the board instantly.</p></li>
+      <li><span>04</span><h3>No-shows get a second chance</h3><p>A polite rebook text the next morning, and a review ask after every finished cut. STOP opts anyone out on the spot.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="calc" class="calc-sec">
+  <div class="wrap calc">
+    <div class="sec-head left"><p class="eyebrow">No-shows cost you</p><h2>What's an empty chair worth?</h2><p>Plug in your own shop. Results are estimates for illustration, not a promise.</p></div>
+    <form class="calc-form" id="calcForm" onsubmit="return false">
+      <label for="chairs">Chairs <output id="oChairs" for="chairs">3</output></label><input type="range" id="chairs" min="1" max="12" value="3">
+      <label for="appts">Appointments per chair per week <output id="oAppts" for="appts">35</output></label><input type="range" id="appts" min="5" max="80" value="35">
+      <label for="nsr">No-show rate <output id="oNsr" for="nsr">10%</output></label><input type="range" id="nsr" min="1" max="30" value="10">
+      <label for="ticket">Average ticket <output id="oTicket" for="ticket">$38</output></label><input type="range" id="ticket" min="15" max="150" value="38">
+      <label for="cut">No-shows recovered by reminders + waitlist (example assumption) <output id="oCut" for="cut">40%</output></label><input type="range" id="cut" min="10" max="70" step="5" value="40">
+    </form>
+    <div class="calc-out" aria-live="polite">
+      <div><span>No-shows per month</span><b id="rNs">45</b></div>
+      <div><span>Lost to no-shows per month</span><b id="rLost">$1,710</b></div>
+      <div><span>Recovered per month (example)</span><b id="rRec">$684</b></div>
+      <div><span>Net after $99/mo</span><b id="rNet">$585</b></div>
+      <div class="hl"><span>$1,000 setup pays for itself in about</span><b id="rBreak">2 months</b></div>
+    </div>
+    <p class="calc-note">Compared against "starting at $1,000 setup + $99/mo, always negotiable." The recovery rate is an example assumption, not a measured result. Texting and phone-number costs are paid separately by the shop and are not included here.</p>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">FAQ</p><h2>Questions shop owners ask</h2></div>
+    <div class="acc" id="acc">
+      <h3><button type="button" aria-expanded="false" aria-controls="f1" id="q1">Will it double-book my barbers?<span aria-hidden="true"></span></button></h3>
+      <div id="f1" role="region" aria-labelledby="q1" hidden><p>No. It only offers times that are open on your schedule, and the moment a chair is taken it disappears from what other clients are offered.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="f2" id="q2">What happens when a client replies STOP?<span aria-hidden="true"></span></button></h3>
+      <div id="f2" role="region" aria-labelledby="q2" hidden><p>They're opted out right away, get one confirmation, and never get another automated text. Their appointment stays on the books unless they ask to cancel.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="f3" id="q3">How does the waitlist fill work?<span aria-hidden="true"></span></button></h3>
+      <div id="f3" role="region" aria-labelledby="q3" hidden><p>You pick the rule, for example: if a chair is still unconfirmed 3 hours out, offer it to the waitlist. The first client to reply YES gets it, and everyone else gets a quick "it's been taken" note.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="f4" id="q4">Can I keep my shop's number and my booking style?<span aria-hidden="true"></span></button></h3>
+      <div id="f4" role="region" aria-labelledby="q4" hidden><p>In most cases yes. Texts go out in your shop's name and voice, and you can jump into any thread yourself. Texting and phone-number costs are billed separately from setup and the monthly fee.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="f5" id="q5">Won't no-show texts annoy clients?<span aria-hidden="true"></span></button></h3>
+      <div id="f5" role="region" aria-labelledby="q5" hidden><p>The rebook text is one friendly message the next morning, no guilt trip. If they say no thanks or don't answer, that's the end of it.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="f6" id="q6">What does it cost?<span aria-hidden="true"></span></button></h3>
+      <div id="f6" role="region" aria-labelledby="q6" hidden><p>Starting at $1,000 setup plus $99/mo, and price is always negotiable. The monthly fee covers maintenance and any fixes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap contact-in">
+    <div>
+      <p class="eyebrow">Want this for your shop or salon?</p>
+      <h2>Starting at $1,000 setup + $99/mo</h2>
+      <p>Always negotiable. Texting and phone-number costs are paid separately. Talk to Quinten about text booking, reminders and no-show recovery for your chairs.</p>
+    </div>
+    <div class="cta-btns">
+      <a class="btn brass" href="tel:+15204740291">Call 520-474-0291</a>
+      <a class="btn line" href="sms:+15204740291">Text 520-474-0291</a>
+      <a class="btn line" href="mailto:QuintenWalters22@outlook.com?subject=Barbershop%20text%20booking">Email QuintenWalters22@outlook.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">Portfolio demo. Fourth Avenue Fade Co., its barbers, clients, reviews, phone numbers, time slots, prices and figures are fictional example content.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
