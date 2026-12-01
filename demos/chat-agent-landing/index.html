@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Chat Agent for Tucson Trades | Quinten Walters</title>
+<meta name="description" content="A chat agent that answers your website visitors 24/7, qualifies the job, captures their number and books the visit. Built for Tucson trades and service businesses.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ribbon" role="note"><b>Portfolio sample page.</b> The chat, the business "Rillito Plumbing", the lead card and all calculator figures are example content, not real client results.</div>
+
+<header class="nav">
+  <div class="wrap navin">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Quinten Walters <small>for local trades</small></a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="#demo">Try the chat</a><a href="#handles">What it handles</a><a href="#calc">Visitor math</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      <a class="btn sm" href="#start">Get my chat agent</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Website chat agent &middot; Tucson trades</p>
+      <h1>Your website answers every visitor.<br><span class="hl">24/7. Then books the job.</span></h1>
+      <p class="lead">Most people who land on a contractor's site at 9 p.m. leave without calling. A chat agent greets them in seconds, answers their questions in your words, asks the right questions about the job, grabs their name and number, and offers a time on your schedule. You wake up to booked jobs, not a quiet inbox.</p>
+      <div class="ctas"><a class="btn" href="#demo">Try the live example chat</a><a class="btn ghost" href="#pricing">See pricing</a></div>
+      <ul class="ticks"><li>Works on the website you already have</li><li>Trained on your services and prices</li><li>Every lead texted or emailed to you</li></ul>
+    </div>
+
+    <div class="browser" aria-label="Illustration: an example contractor website with the chat agent open">
+      <div class="bbar" aria-hidden="true"><i></i><i></i><i></i><span>rillitoplumbing-example.com</span></div>
+      <div class="bsite" aria-hidden="true">
+        <div class="bsite-nav"><b>Rillito Plumbing</b><span></span><span></span><span></span></div>
+        <div class="bsite-hero"><p>Tucson's friendly plumbers</p><span class="bline w80"></span><span class="bline w60"></span><span class="bbtn">Call now</span></div>
+      </div>
+      <div class="mini-chat" aria-hidden="true">
+        <p class="mc-head"><span class="mc-av">R</span>Rillito Plumbing assistant <em>online</em></p>
+        <p class="mc b">Hi! Need a plumber tonight or just have a question?</p>
+        <p class="mc u">Water heater is leaking 😩</p>
+        <p class="mc b">I can help. What's your ZIP? We can have someone out first thing at 7 AM.</p>
+        <p class="mc-typing"><span></span><span></span><span></span></p>
+      </div>
+      <div class="hero-lead" aria-hidden="true">
+        <p class="sumh">New lead &middot; 9:12 PM</p>
+        <p><b>Water heater leak</b> &middot; 85718 &middot; Urgent</p>
+        <p class="hl-ok">Booked 7:00 AM</p>
+      </div>
+      <p class="cap">Example business and conversation</p>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<section class="strip" aria-label="Example questions visitors ask">
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>"Do you come out to Marana?"</span><span>"How much to snake a drain?"</span><span>"Are you open Saturday?"</span><span>"My AC is blowing warm air"</span><span>"Do you offer financing?"</span><span>"Can someone come today?"</span><span>"Do you serve Vail?"</span><span>"What's your trip fee?"</span>
+      <span>"Do you come out to Marana?"</span><span>"How much to snake a drain?"</span><span>"Are you open Saturday?"</span><span>"My AC is blowing warm air"</span><span>"Do you offer financing?"</span><span>"Can someone come today?"</span><span>"Do you serve Vail?"</span><span>"What's your trip fee?"</span>
+    </div>
+  </div>
+  <p class="sr">Example visitor questions: service area, pricing, hours, financing, same-day availability, and trip fees.</p>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Live example</p>
+    <h2>Try it like a customer would</h2>
+    <p class="sub">This is a working, scripted example for a fictional business, <b>Rillito Plumbing (example)</b>. Tap a quick reply or type your own question. Ask about hours, service area or prices, or say what's broken. Watch the owner's lead card fill in live as it qualifies you.</p>
+
+    <div class="demo-grid">
+      <div class="chat" id="chat">
+        <div class="chat-head">
+          <span class="mc-av lg" aria-hidden="true">R</span>
+          <div><p class="ch-name">Rillito Plumbing <span class="tag-ex">example</span></p><p class="ch-sub"><span class="live-dot" aria-hidden="true"></span>Chat assistant &middot; replies instantly</p></div>
+          <button class="restart" id="restart" type="button" aria-label="Restart example chat"><span aria-hidden="true">↻</span><span class="rs-txt"> Restart</span></button>
+        </div>
+        <div class="chat-log" id="log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Example chat conversation" tabindex="0"></div>
+        <div class="quick" id="quick" aria-label="Quick replies" role="group"></div>
+        <form class="chat-input" id="chatForm" autocomplete="off">
+          <label for="msg" class="sr">Type a message to the example chat</label>
+          <input id="msg" type="text" placeholder="Type a message… e.g. “do you serve Oro Valley?”" maxlength="160">
+          <button class="send" type="submit" aria-label="Send message">Send</button>
+        </form>
+      </div>
+
+      <aside class="leadcard" aria-labelledby="lcTitle">
+        <div class="lc-top">
+          <p class="sumh" id="lcTitle">Owner lead card &middot; example</p>
+          <span class="lc-status" id="lcStatus">Waiting for visitor</span>
+        </div>
+        <p class="lc-note">What the owner gets the moment a chat qualifies, by text or email.</p>
+        <dl class="lc-list" id="lcList">
+          <div data-k="job"><dt>Job type</dt><dd>&mdash;</dd></div>
+          <div data-k="urgency"><dt>Urgency</dt><dd>&mdash;</dd></div>
+          <div data-k="zip"><dt>ZIP / area</dt><dd>&mdash;</dd></div>
+          <div data-k="name"><dt>Name</dt><dd>&mdash;</dd></div>
+          <div data-k="phone"><dt>Phone</dt><dd>&mdash;</dd></div>
+          <div data-k="slot"><dt>Booked slot</dt><dd>&mdash;</dd></div>
+        </dl>
+        <div class="lc-meter" aria-hidden="true"><span id="lcBar"></span></div>
+        <p class="lc-progress" id="lcProgress" aria-live="polite">0 of 6 details captured</p>
+        <p class="lc-score" id="lcScore" hidden></p>
+        <p class="cap left">Fictional data. Nothing you type here is stored or sent anywhere.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- HANDLES -->
+<section id="handles" class="sec alt">
+  <div class="wrap">
+    <p class="eyebrow">What it handles</p>
+    <h2>A front-desk pro living on your website</h2>
+    <p class="sub">Trained on your business before it goes live. When it doesn't know something, it says so and gets you the visitor's details.</p>
+    <div class="cards">
+      <article class="hcard"><span class="ico" aria-hidden="true">💬</span><h3>Answers the questions</h3><p>Hours, service area, trip fees, price ranges, warranties, financing. In your words, the same way every time.</p></article>
+      <article class="hcard"><span class="ico" aria-hidden="true">🧭</span><h3>Qualifies the job</h3><p>What's broken, how urgent, where they are. Out-of-area or tire-kicker chats get a polite answer, not your time.</p></article>
+      <article class="hcard"><span class="ico" aria-hidden="true">📇</span><h3>Captures the lead</h3><p>Name and phone number before the visitor leaves, so you can always call back even if they don't book.</p></article>
+      <article class="hcard"><span class="ico" aria-hidden="true">📅</span><h3>Offers a time</h3><p>Suggests open slots from the windows you set, or requests a callback if you'd rather confirm yourself.</p></article>
+      <article class="hcard"><span class="ico" aria-hidden="true">🚨</span><h3>Flags emergencies</h3><p>Active leaks, no AC in July, sparking outlets. It gives basic safety steps and pings you right away.</p></article>
+      <article class="hcard"><span class="ico" aria-hidden="true">📲</span><h3>Sends you a lead card</h3><p>A clean summary by text or email: job, urgency, area, name, number, slot. No new app to check.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- CALC -->
+<section id="calc" class="sec">
+  <div class="wrap calc-grid">
+    <div>
+      <p class="eyebrow">Visitor-to-lead math</p>
+      <h2>What your quiet website visitors could be worth</h2>
+      <p class="sub">Slide to match your business. This is a rough <b>example estimate</b> to help you think it through, not a promise or a real client result.</p>
+      <div class="field"><label for="visitors">Website visitors per month <output id="visitorsOut" for="visitors">600</output></label><input type="range" id="visitors" min="100" max="5000" step="50" value="600"></div>
+      <div class="field"><label for="chatRate">Visitors who'd start a chat <output id="chatRateOut" for="chatRate">3%</output></label><input type="range" id="chatRate" min="1" max="15" step="1" value="3"></div>
+      <div class="field"><label for="closeRate">Chats that turn into a booked job <output id="closeRateOut" for="closeRate">20%</output></label><input type="range" id="closeRate" min="5" max="60" step="5" value="20"></div>
+      <div class="field"><label for="jobVal">Average job value <output id="jobValOut" for="jobVal">$350</output></label><input type="range" id="jobVal" min="100" max="5000" step="50" value="350"></div>
+    </div>
+    <div class="calc-out" aria-live="polite">
+      <p class="sumh">Example estimate &middot; per month</p>
+      <div class="kpis">
+        <div><b id="kChats">18</b><span>chats started</span></div>
+        <div><b id="kJobs">3.6</b><span>extra booked jobs</span></div>
+      </div>
+      <p class="big" id="kRev">$1,260</p>
+      <p class="big-sub">example extra revenue per month</p>
+      <hr>
+      <p class="small" id="kBreak">About 0.25 jobs a month covers the $99/mo fee.</p>
+      <p class="small" id="kSetup">The $1,000 starting setup is covered once this saves about one job.</p>
+      <p class="fine left">Example math only: visitors × chat rate × close rate × job value. Your real numbers will differ.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" class="sec alt">
+  <div class="wrap">
+    <p class="eyebrow">Setup in 3 steps</p>
+    <h2>You do one short call. I handle the rest.</h2>
+    <ol class="steps3">
+      <li><span class="num" aria-hidden="true">01</span><h3>We learn your business</h3><p>A 20-minute call covering your services, service area, hours, the price ranges you're comfortable sharing, and what counts as an emergency.</p></li>
+      <li><span class="num" aria-hidden="true">02</span><h3>We build and test it</h3><p>Your chat agent is trained on your answers and styled to match your site. You get a private test link to try to stump it before anyone else sees it.</p></li>
+      <li><span class="num" aria-hidden="true">03</span><h3>It goes live</h3><p>One small snippet goes on your website. Leads start landing in your texts or inbox. Tweaks and fixes are covered by the monthly fee.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2>Flat, simple pricing</h2>
+    <p class="sub">Contracts run 6 or 12 months. The $99/mo fee covers maintenance, updates and fixes.</p>
+    <div class="prices">
+      <article class="price">
+        <h3>Chat Agent</h3>
+        <p class="amt">Starting at $1,000 <small>setup</small></p><p class="mo">+ $99/mo, always negotiable</p>
+        <ul><li>24/7 website chat trained on your business</li><li>Qualifies jobs and captures name + phone</li><li>Offers booking slots</li><li>Lead cards by text or email</li><li>Maintenance and fixes included</li></ul>
+        <a class="btn ghost" href="#start">Get started</a>
+      </article>
+      <article class="price hot">
+        <p class="ptag">Always negotiable</p>
+        <h3>Same starting price</h3>
+        <p class="amt">Starting at $1,000 <small>setup</small></p><p class="mo">+ $99/mo, always negotiable</p>
+        <ul><li>Everything in the chat agent</li><li>Price is negotiable on a call</li><li>Always negotiable, never under the $1,000 setup floor</li></ul>
+        <a class="btn" href="#start">Book a short call</a>
+      </article>
+      <article class="price">
+        <h3>Need more than one?</h3>
+        <p class="amt">Starting at $1,000 <small>setup</small></p><p class="mo">+ $99/mo, always negotiable</p>
+        <ul><li>Chat agent plus another service, priced together on a call</li><li>One build, one point of contact</li></ul>
+        <a class="btn ghost" href="#start">Book a short call</a>
+      </article>
+    </div>
+    <p class="fine">Contracts: 6 or 12 months. Starting at $1,000 setup + $99/mo, always negotiable. If you add text alerts, any texting or phone-number costs are billed to you directly and aren't part of these fees.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec alt">
+  <div class="wrap narrow">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions owners ask</h2>
+    <div class="acc" id="acc">
+      <div class="acc-item"><h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1">Will my website visitors know it's a chat agent?<span aria-hidden="true"></span></button></h3><div class="acc-panel" id="a1" role="region" aria-labelledby="q1" hidden><p>Yes. It introduces itself as your business's virtual assistant. Most visitors just care that they got a fast, straight answer and a time on the schedule.</p></div></div>
+      <div class="acc-item"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2">Do I need a new website?<span aria-hidden="true"></span></button></h3><div class="acc-panel" id="a2" role="region" aria-labelledby="q2" hidden><p>No. It adds to the site you already have with one small snippet. If you don't have a site yet, ask about a website build.</p></div></div>
+      <div class="acc-item"><h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3">What if a visitor asks something it doesn't know?<span aria-hidden="true"></span></button></h3><div class="acc-panel" id="a3" role="region" aria-labelledby="q3" hidden><p>It won't make things up. It tells the visitor you'll follow up, takes their name and number, and sends you the question right away.</p></div></div>
+      <div class="acc-item"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4">Will it quote prices?<span aria-hidden="true"></span></button></h3><div class="acc-panel" id="a4" role="region" aria-labelledby="q4" hidden><p>Only what you approve. Most owners share a trip fee and a few "starting at" ranges and let the tech give the final quote on site.</p></div></div>
+      <div class="acc-item"><h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5">Can I change what it says later?<span aria-hidden="true"></span></button></h3><div class="acc-panel" id="a5" role="region" aria-labelledby="q5" hidden><p>Yes. New hours, prices, services or holiday schedules are covered by the $99/mo fee. Just send a text or email.</p></div></div>
+      <div class="acc-item"><h3><button type="button" aria-expanded="false" aria-controls="a6" id="q6">How long is the contract?<span aria-hidden="true"></span></button></h3><div class="acc-panel" id="a6" role="region" aria-labelledby="q6" hidden><p>6 months or 12 months. We'll talk through which fits on a quick call.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="start" class="sec cta-sec">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">Let's talk</p>
+      <h2>See it trained on <span class="hl">your</span> business</h2>
+      <p class="sub">Tell me a little about your shop and I'll show you what your own chat agent would say to your customers.</p>
+      <div class="direct">
+        <a class="dlink" href="tel:+15204740291"><span aria-hidden="true">📞</span><span><small>Call or text</small>520-474-0291</span></a>
+        <a class="dlink" href="mailto:QuintenWalters22@outlook.com?subject=Website%20chat%20agent"><span aria-hidden="true">✉️</span><span><small>Email</small>QuintenWalters22@outlook.com</span></a>
+      </div>
+      <p class="contact">Quinten Walters &middot; Tucson, AZ &middot; <a href="https://quintenwalters22w-deku.github.io/ai-demos/quinten-site/">Main site</a></p>
+    </div>
+    <form class="card form" id="form" novalidate aria-describedby="formNote">
+      <p class="sumh" id="formNote">Demo form &middot; portfolio sample, nothing is sent</p>
+      <div class="field"><label for="fname">Your name</label><input id="fname" name="name" autocomplete="name" required aria-describedby="fname-err"><small class="err" id="fname-err">Please enter your name.</small></div>
+      <div class="field"><label for="fbiz">Business name</label><input id="fbiz" name="business" autocomplete="organization" required aria-describedby="fbiz-err"><small class="err" id="fbiz-err">Please enter your business name.</small></div>
+      <div class="field2">
+        <div class="field"><label for="fphone">Phone</label><input id="fphone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="fphone-err"><small class="err" id="fphone-err">Please enter a 10-digit phone number.</small></div>
+        <div class="field"><label for="femail">Email</label><input id="femail" name="email" type="email" autocomplete="email" required aria-describedby="femail-err"><small class="err" id="femail-err">Please enter a valid email.</small></div>
+      </div>
+      <div class="field"><label for="fsite">Website (optional)</label><input id="fsite" name="website" type="text" inputmode="url" placeholder="yourbusiness.com"></div>
+      <div class="field"><label for="ftrade">Trade</label><select id="ftrade" name="trade" required aria-describedby="ftrade-err"><option value="">Choose one</option><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Roofing</option><option>Landscaping</option><option>Pool service</option><option>Pest control</option><option>Other</option></select><small class="err" id="ftrade-err">Please pick your trade.</small></div>
+      <button class="btn full" type="submit">Request my chat agent demo</button>
+      <p class="notice" id="notice" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Quinten Walters</a><p>Chat agents, receptionists and automations for Tucson trades and service businesses.</p></div>
+    <nav aria-label="Footer"><a href="#demo">Try the chat</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://quintenwalters22w-deku.github.io/ai-demos/quinten-site/">Main site</a></nav>
+    <div><a href="tel:+15204740291">520-474-0291</a><br><a href="mailto:QuintenWalters22@outlook.com">QuintenWalters22@outlook.com</a></div>
+  </div>
+  <p class="wrap foot-note">&copy; 2026 Quinten Walters &middot; Tucson, AZ. Portfolio sample: Rillito Plumbing, the chat, lead card and calculator figures are example content throughout.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
