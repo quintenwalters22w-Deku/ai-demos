@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Quote Estimator | Arroyo Plumbing Co. (Demo)</title><meta name="description" content="Build a live ballpark plumbing quote for clog, water heater, leak, toilet, sewer camera or remodel work. Fictional demo site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-bar" role="note"><b>Demo site</b> · Arroyo Plumbing Co. is a fictional business. All names, reviews, ratings, prices and stats are example content.</div>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html" aria-label="Arroyo Plumbing Co. home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#c46b2f"/><path d="M16 14h6c4.4 0 8 3.6 8 8v2h4v6h-4v4c0 2.2-1.8 4-4 4h-2v-6h-4v6h-2c-2.2 0-4-1.8-4-4V14z" fill="#0f2744"/><circle cx="22" cy="22" r="3" fill="#3d8bfd"/></svg><span>Arroyo<small>Plumbing Co. · Tucson</small></span></a>
+<button class="toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<nav aria-label="Main"><ul class="menu" id="menu"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="quote.html" aria-current=page>Job Quote Estimator</a></li><li><a href="about.html">About & Reviews</a></li><li><a href="contact.html">Contact</a></li><li class="menu-call"><a class="btn sm" href="tel:5205550192">Call (520) 555-0192</a></li></ul></nav></div></header>
+<main id="main">
+<section class="page-hero"><div class="wrap"><span class="kicker">Interactive tool</span><h1>Job quote estimator</h1><p>Pick the job, urgency, pipe type and a few extras. Your example ballpark updates live. <span class="tag">Example pricing for a fictional business</span></p></div></section>
+<section class="sand tool-sec"><div class="wrap tool"><form id="builder" class="tool-form" aria-describedby="toolnote">
+<div class="panel"><h2><span class="num">1</span>Job type</h2><fieldset><legend class="sr">Job type</legend><div class="opts">
+<label class="opt"><input type="radio" name="job" value="clog" checked><span><b>Clog / drain cleaning</b><small>Snake, jet or camera</small></span></label>
+<label class="opt"><input type="radio" name="job" value="heater"><span><b>Water heater</b><small>Repair, flush or replace</small></span></label>
+<label class="opt"><input type="radio" name="job" value="leak"><span><b>Leak repair</b><small>Supply, fixture or slab</small></span></label>
+<label class="opt"><input type="radio" name="job" value="fixture"><span><b>Toilet / faucet</b><small>Rebuild or replace</small></span></label>
+<label class="opt"><input type="radio" name="job" value="camera"><span><b>Sewer camera</b><small>Main-line inspection</small></span></label>
+<label class="opt"><input type="radio" name="job" value="remodel"><span><b>Remodel rough-in</b><small>Bath or kitchen</small></span></label>
+</div></fieldset></div>
+<div class="panel"><h2><span class="num">2</span>Urgency</h2><fieldset><legend class="sr">Urgency</legend><div class="opts three">
+<label class="opt"><input type="radio" name="urgency" value="emergency"><span><b>Same-day emergency</b><small>After-hours ready</small></span></label>
+<label class="opt"><input type="radio" name="urgency" value="nextday" checked><span><b>Next-day</b><small>Standard dispatch</small></span></label>
+<label class="opt"><input type="radio" name="urgency" value="scheduled"><span><b>Scheduled</b><small>Book a week out</small></span></label>
+</div></fieldset></div>
+<div class="panel"><h2><span class="num">3</span>Pipe type / home age</h2><fieldset><legend class="sr">Pipe type</legend><div class="opts">
+<label class="opt"><input type="radio" name="pipe" value="copper" checked><span><b>Copper</b><small>Common in mid-century homes</small></span></label>
+<label class="opt"><input type="radio" name="pipe" value="pex"><span><b>PEX</b><small>Flexible modern lines</small></span></label>
+<label class="opt"><input type="radio" name="pipe" value="galvanized"><span><b>Galvanized</b><small>Older, may need section work</small></span></label>
+<label class="opt"><input type="radio" name="pipe" value="unknown"><span><b>Not sure</b><small>We'll check on site</small></span></label>
+</div></fieldset></div>
+<div class="panel"><h2><span class="num">4</span>Home size</h2>
+<label class="range-lbl" for="baths">Bathrooms: <b id="bathsOut">2</b></label>
+<input type="range" id="baths" name="baths" min="1" max="6" step="1" value="2">
+<div class="ticks" aria-hidden="true"><span>1 bath</span><span>6 baths</span></div>
+<label class="range-lbl" for="sqft" style="margin-top:1.2rem;display:block">Home size: <b id="sqftOut">1,800</b> sq ft</label>
+<input type="range" id="sqft" name="sqft" min="800" max="5000" step="100" value="1800">
+<div class="ticks" aria-hidden="true"><span>800</span><span>5,000</span></div></div>
+<div class="panel"><h2><span class="num">5</span>Optional extras</h2><fieldset><legend class="sr">Optional extras</legend><div class="opts">
+<label class="opt"><input type="checkbox" name="addon" value="camera"><span><b>Sewer / drain camera</b><small>+$149</small></span></label>
+<label class="opt"><input type="checkbox" name="addon" value="jet"><span><b>Hydro jet</b><small>+$395</small></span></label>
+<label class="opt"><input type="checkbox" name="addon" value="permit"><span><b>Permit handling</b><small>+$95 example</small></span></label>
+<label class="opt"><input type="checkbox" name="addon" value="flush"><span><b>Water heater flush</b><small>+$179</small></span></label>
+</div></fieldset></div>
+</form>
+<aside class="summary" aria-labelledby="sumTitle"><div class="sum-in" aria-live="polite"><span class="tag">Example estimate</span><h2 id="sumTitle">Your ballpark range</h2>
+<div class="sum-big"><b id="rangeOut">$129–$249</b><span>example</span></div>
+<dl class="sum-lines"><div><dt>Base job</dt><dd id="baseOut">$129–$249</dd></div><div><dt>Urgency adjust</dt><dd id="urgOut">$0</dd></div><div><dt>Pipe / size factor</dt><dd id="pipeOut">$0</dd></div><div><dt>Extras</dt><dd id="once">$0</dd></div><div class="tot"><dt>Ballpark total</dt><dd id="totalOut">$129–$249</dd></div></dl>
+<div class="rec" id="rec"></div>
+<a class="btn full" id="bookBtn" href="contact.html">Book this estimate</a>
+<p class="note" id="toolnote">Example pricing for this portfolio demo. Not a real offer or quote. Final price set on site after diagnosis.</p></div></aside></div></section>
+<a class="mobile-bar" id="mobileBar" href="#sumTitle"><span>Example: <b id="mbPrice">$129–$249</b></span><span class="mb-go">See estimate ↓</span></a></main><footer class="site-foot"><div class="wrap"><div class="foot"><div><a class="logo light" href="index.html"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#c46b2f"/><path d="M16 14h6c4.4 0 8 3.6 8 8v2h4v6h-4v4c0 2.2-1.8 4-4 4h-2v-6h-4v6h-2c-2.2 0-4-1.8-4-4V14z" fill="#0f2744"/><circle cx="22" cy="22" r="3" fill="#3d8bfd"/></svg><span>Arroyo<small>Plumbing Co. · Tucson</small></span></a><p>Residential and light commercial plumbing for Tucson homes — burst pipes, clogged drains, water heaters, slab leaks and sewer cameras. Built for desert hard water, monsoon backups and slab-on-grade foundations.</p></div>
+<div><h2>Pages</h2><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="quote.html">Job Quote Estimator</a></li><li><a href="about.html">About & Reviews</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h2>Reach us</h2><ul><li><a href="tel:5205550192">(520) 555-0192</a></li><li>Mon–Sat, 7am–6pm</li><li>24/7 emergency dispatch</li><li>License #0000 (example)</li></ul></div></div>
+<p class="fine">© <span data-year>2026</span> Arroyo Plumbing Co., a fictional business created as a portfolio demo. Reviews, ratings, prices, stats and team members are example content, not real customer results.</p></div></footer>
+<script src="app.js"></script></body></html>
