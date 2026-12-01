@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Recovery Demo · Mesquite &amp; Stone Landscaping (example)</title>
+<meta name="description" content="Interactive demo: watch an automated follow-up campaign turn old, unanswered landscaping estimates into booked jobs. Fictional business and example numbers.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the demo</a>
+<div class="ribbon" role="note">Demo only. Mesquite &amp; Stone Landscaping, its customers, quotes and every number on this page are fictional example content.</div>
+<header class="nav">
+  <div class="wrap navin">
+    <a class="brand" href="#top" aria-label="Mesquite and Stone Landscaping, home"><span class="logo" aria-hidden="true">M&amp;S</span><span>Mesquite &amp; Stone <small>Landscaping · example</small></span></a>
+    <button class="toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#math">The math</a><a href="#pricing">Pricing</a><a class="btn sm" href="#contact">Get this for my business</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap herogrid">
+    <div>
+      <p class="eyebrow">Interactive demo · Lead recovery</p>
+      <h1>Your old estimates are <em>money on the table.</em></h1>
+      <p class="lead">Most quotes never get a second follow-up. Watch a friendly, automatic text sequence reach back out to a landscaper's unanswered estimates, sort the replies, book the "yes" customers, and quietly respect every "no".</p>
+      <div class="ctas"><a class="btn" href="#demo">Run the demo</a><a class="btn ghost" href="#how">How it works</a></div>
+      <ul class="ticks">
+        <li>Personal texts, written from each estimate</li>
+        <li>Stops the moment someone replies or opts out</li>
+        <li>Booked jobs land on the owner's calendar</li>
+      </ul>
+    </div>
+    <div class="herocard" aria-hidden="true">
+      <div class="hc-top"><span class="dot"></span>Recovered this week <b>(example)</b></div>
+      <div class="hc-num">$14,580</div>
+      <div class="hc-sub">from 4 estimates that had gone quiet</div>
+      <div class="bubble in">Hi Rosa, it's Mesquite &amp; Stone. Still thinking about the backyard pavers we quoted in August? Happy to hold last season's price through November.</div>
+      <div class="bubble out">Yes! Can you come by next week?</div>
+      <div class="bubble in">Absolutely. Tue 9am or Thu 1pm work for a walkthrough?</div>
+      <div class="hc-tag">Booked · Thu 1:00 PM</div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="demo">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="eyebrow">Live demo</p>
+      <h2>Bring 8 cold estimates back to life</h2>
+      <p>Choose which old quotes to follow up on and how the texts should sound, then press run. Time is sped up so a two-week sequence plays in under a minute. Every customer and reply here is scripted example content.</p>
+    </div>
+
+    <div class="demogrid">
+      <aside class="panel setup" aria-labelledby="setupH">
+        <h3 id="setupH">1. Pick the estimates</h3>
+        <p class="hint">Unanswered quotes older than 30 days (example data)</p>
+        <ul id="leadList" class="leadlist"></ul>
+        <div class="selrow"><button class="link" id="selAll" type="button">Select all</button><span id="selCount" aria-live="polite"></span></div>
+
+        <h3>2. Choose the tone</h3>
+        <div class="seg" role="radiogroup" aria-label="Message tone">
+          <label><input type="radio" name="tone" value="friendly" checked><span>Friendly check-in</span></label>
+          <label><input type="radio" name="tone" value="seasonal"><span>Seasonal offer</span></label>
+          <label><input type="radio" name="tone" value="direct"><span>Short &amp; direct</span></label>
+        </div>
+
+        <h3>3. Follow-up schedule</h3>
+        <div class="seg" role="radiogroup" aria-label="Follow-up schedule">
+          <label><input type="radio" name="seq" value="2" checked><span>Day 0 + day 4</span></label>
+          <label><input type="radio" name="seq" value="3"><span>Day 0, 4 + 10</span></label>
+        </div>
+
+        <label class="speed">Playback speed
+          <select id="speed"><option value="1">Normal</option><option value="2" selected>Fast</option><option value="4">Very fast</option></select>
+        </label>
+
+        <div class="preview">
+          <p class="plabel">First text preview <span id="pvName"></span></p>
+          <p id="preview" class="pbubble"></p>
+        </div>
+
+        <div class="runrow">
+          <button id="run" class="btn full" type="button">Run recovery campaign</button>
+          <button id="reset" class="btn ghost full" type="button" disabled>Reset</button>
+        </div>
+      </aside>
+
+      <div class="board-col">
+        <div class="stats" aria-live="polite">
+          <div><span id="sDay">Day 0</span><small>campaign clock</small></div>
+          <div><span id="sSent">0</span><small>texts sent</small></div>
+          <div><span id="sReplies">0</span><small>replies</small></div>
+          <div><span id="sBooked">0</span><small>booked</small></div>
+          <div class="money"><span id="sRev">$0</span><small>recovered (example)</small></div>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+        <div class="board" id="board">
+          <section class="col" data-col="queued"><h4>Queued <b>0</b></h4><div class="cards"></div></section>
+          <section class="col" data-col="texted"><h4>Waiting on reply <b>0</b></h4><div class="cards"></div></section>
+          <section class="col" data-col="talking"><h4>Replied <b>0</b></h4><div class="cards"></div></section>
+          <section class="col good" data-col="booked"><h4>Booked <b>0</b></h4><div class="cards"></div></section>
+          <section class="col" data-col="later"><h4>Not now / no reply <b>0</b></h4><div class="cards"></div></section>
+          <section class="col muted" data-col="optout"><h4>Opted out <b>0</b></h4><div class="cards"></div></section>
+        </div>
+
+        <div class="lower">
+          <div class="phone" aria-labelledby="phoneH">
+            <div class="ph-top"><span id="phoneH">Conversation</span><span id="phWho">Tap any lead card</span></div>
+            <div class="ph-body" id="thread" aria-live="polite"><p class="empty">Run the campaign, then tap a lead card to read its texts.</p></div>
+          </div>
+          <div class="panel feed">
+            <h3>Owner activity feed</h3>
+            <ol id="feed" class="feedlist" aria-live="polite"><li class="empty">Nothing yet. Press "Run recovery campaign".</li></ol>
+          </div>
+        </div>
+        <div id="summary" class="summary" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="how">
+  <div class="wrap">
+    <div class="sechead"><p class="eyebrow">How it works</p><h2>Set it up once. It works your old quotes every week.</h2></div>
+    <ol class="steps">
+      <li><b>1</b><h3>We connect your estimates</h3><p>Quotes that never got a yes are pulled in automatically, along with the job, the price and when it was sent.</p></li>
+      <li><b>2</b><h3>Texts go out in your voice</h3><p>Each message mentions the actual job, sounds like you, and includes an easy way to opt out. Sending pauses on quiet hours and holidays.</p></li>
+      <li><b>3</b><h3>Replies get sorted for you</h3><p>"Yes" gets booking times. "Not now" gets a polite reminder later. "Stop" is honored instantly and never texted again.</p></li>
+      <li><b>4</b><h3>You just show up</h3><p>Booked walkthroughs land on your calendar and you get a text with the customer, the job and the original quote.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="math" class="math">
+  <div class="wrap mathgrid">
+    <div>
+      <p class="eyebrow">The math</p>
+      <h2>What could your old quotes be worth?</h2>
+      <p>Plug in your own numbers. This is a rough estimate to start a conversation, not a promise of results.</p>
+      <div class="calc">
+        <label>Unanswered estimates per month <input id="cQuotes" type="number" min="0" value="30" inputmode="numeric"></label>
+        <label>Average job value ($) <input id="cJob" type="number" min="0" value="2500" inputmode="numeric"></label>
+        <label>Share you think could be won back (%) <input id="cRate" type="number" min="0" max="100" value="8" inputmode="numeric"></label>
+      </div>
+    </div>
+    <div class="result panel">
+      <p class="rlabel">Estimated jobs won back each month</p><p class="rbig" id="cJobs">2.4</p>
+      <p class="rlabel">Estimated extra revenue each month</p><p class="rbig red" id="cRev">$6,000</p>
+      <p class="rnote" id="cNote"></p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <div class="sechead"><p class="eyebrow">Pricing</p><h2>Simple, flat pricing</h2></div>
+    <div class="prices">
+      <article class="price"><h3>Lead recovery</h3><p class="amt">Starting at $1,000 <small>setup</small></p><p class="mo">+ $99/mo, always negotiable</p><ul><li>Built around your estimates and your voice</li><li>Reply sorting, booking and owner alerts</li><li>Maintenance and fixes included</li></ul></article>
+      <article class="price hot"><span class="flag">Always negotiable</span><h3>Same starting price</h3><p class="amt">Starting at $1,000 <small>setup</small></p><p class="mo">+ $99/mo, always negotiable</p><ul><li>One service, same full setup</li><li>Price is negotiable on a call</li></ul></article>
+      <article class="price"><h3>Need more than one?</h3><p class="amt">Starting at $1,000 <small>setup</small></p><p class="mo">+ $99/mo, always negotiable</p><ul><li>Pair it with missed-call text-back or review requests</li><li>Priced together on a call</li></ul></article>
+    </div>
+    <p class="fine">Texting and phone-number costs are paid separately by the business.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap contactin">
+    <div>
+      <h2>Want this working on your old quotes?</h2>
+      <p>Quinten Walters builds follow-up, text-back and receptionist tools for Tucson trades and service businesses.</p>
+    </div>
+    <div class="ctas"><a class="btn light" href="tel:+15204740291">Call 520-474-0291</a><a class="btn ghost light" href="mailto:QuintenWalters22@outlook.com?subject=Lead%20recovery%20demo">Email Quinten</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">Demo built by Quinten Walters · Tucson, AZ. Mesquite &amp; Stone Landscaping is a fictional business; all customers, messages, quotes and figures are example content.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
