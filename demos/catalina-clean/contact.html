@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a Clean | Catalina Clean Co. (example site)</title><meta name="description" content="Request a house cleaning in Tucson (demo form).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body class="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-bar" role="note"><span class="demo-tag">Demo</span> Portfolio example: Catalina Clean Co. is a fictional Tucson business. All names, reviews, ratings, prices, team members and stats are example content.</div>
+<header class="site-head"><div class="wrap head-in">
+<a class="brand" href="index.html" aria-label="Catalina Clean Co. home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3l4.2 11.8L36 19l-11.8 4.2L20 35l-4.2-11.8L4 19l11.8-4.2z" fill="currentColor"/></svg></span><span><b>Catalina Clean Co.</b><small>Home cleaning · Tucson</small></span></a>
+<button class="toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+<nav aria-label="Main"><ul id="menu"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="quote.html">Instant Quote</a></li><li><a href="about.html">About & Reviews</a></li><li><a href="contact.html" aria-current="page">Contact</a></li><li class="menu-cta"><a class="btn btn-lemon" href="quote.html">Get my price</a></li></ul></nav>
+<a class="btn btn-lemon head-cta" href="quote.html">Get my price</a></div></header>
+<main id="main">
+
+<section class="page-hero slim"><div class="wrap"><p class="eyebrow">Contact &amp; booking</p><h1>Book your clean</h1><p class="lead">Send a request and we'll confirm your time by text. This is a demo form: nothing is actually sent.</p></div></section>
+<section class="sec tight"><div class="wrap contact-grid">
+<form id="bookForm" class="card book" novalidate aria-describedby="formNote">
+<p id="formNote" class="tiny">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required. Demo form, no data leaves this page.</p>
+<div class="frow">
+<div class="field"><label for="name">Full name <span aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><p class="err" id="name-err">Please enter your name.</p></div>
+<div class="field"><label for="phone">Mobile phone <span aria-hidden="true">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="520-555-0100" required aria-describedby="phone-err"><p class="err" id="phone-err">Enter a 10-digit phone number.</p></div>
+</div>
+<div class="frow">
+<div class="field"><label for="email">Email <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><p class="err" id="email-err">Enter a valid email address.</p></div>
+<div class="field"><label for="zip">ZIP code <span aria-hidden="true">*</span></label><input id="zip" name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="85718" required aria-describedby="zip-err"><p class="err" id="zip-err">Enter a Tucson-area ZIP (starts with 85).</p></div>
+</div>
+<div class="frow">
+<div class="field"><label for="job">Type of clean <span aria-hidden="true">*</span></label><select id="job" name="job" required aria-describedby="job-err"><option value="">Choose one…</option><option>Standard recurring clean</option><option>Deep clean</option><option>Move-in / move-out clean</option><option>Post-construction clean</option><option>Rental / vacation turnover</option><option>Dust-storm wipe-down</option></select><p class="err" id="job-err">Please choose a type of clean.</p></div>
+<div class="field"><label for="date">Preferred date <span aria-hidden="true">*</span></label><input id="date" name="date" type="date" required aria-describedby="date-err"><p class="err" id="date-err">Pick a date from tomorrow on.</p></div>
+</div>
+<fieldset class="field win"><legend>Arrival window</legend><div class="opts three">
+<label class="opt"><input type="radio" name="win" value="Morning (8–10am)" checked><span>Morning<small>8–10am</small></span></label>
+<label class="opt"><input type="radio" name="win" value="Midday (11am–1pm)"><span>Midday<small>11am–1pm</small></span></label>
+<label class="opt"><input type="radio" name="win" value="Afternoon (2–4pm)"><span>Afternoon<small>2–4pm</small></span></label></div></fieldset>
+<div class="field"><label for="msg">Anything we should know?</label><textarea id="msg" name="msg" rows="4" placeholder="Gate code, pets, areas to focus on…"></textarea></div>
+<div class="field check"><label><input type="checkbox" id="consent" name="consent" aria-describedby="consent-err"> OK to text me about this booking. Reply STOP to opt out. <span aria-hidden="true">*</span></label><p class="err" id="consent-err">Please allow booking texts so we can confirm your time.</p></div>
+<button class="btn btn-lemon btn-lg" type="submit">Request my clean</button>
+<div class="success" id="formSuccess" role="status" tabindex="-1" hidden></div>
+</form>
+<aside class="contact-side">
+<div class="card info"><h2>Talk to a human</h2><ul><li><span aria-hidden="true">📞</span><a href="tel:+15205550183">(520) 555-0183</a></li><li><span aria-hidden="true">✉️</span><a href="mailto:hello@example.com">hello@example.com</a></li><li><span aria-hidden="true">🕖</span>Cleans Mon–Sat 7am–6pm</li><li><span aria-hidden="true">💬</span>Text &amp; chat answered 24/7</li></ul><p class="tiny">Example contact details for a fictional business.</p></div>
+<div class="card area"><h2>Service area</h2><div class="map" role="img" aria-label="Stylized map of the example service area around Tucson"><span class="pin p0">Tucson</span><span class="pin p1">Oro Valley</span><span class="pin p2">Marana</span><span class="pin p3">Vail</span><span class="pin p4">Sahuarita</span></div><p>Tucson, Oro Valley, Marana, Catalina Foothills, Vail, Sahuarita &amp; Green Valley.</p></div>
+<div class="card mini-faq"><h2>Before you book</h2><div class="faq"><div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="cf0" id="cfq0">What if something gets missed?<span class="pm" aria-hidden="true"></span></button></h3><div class="faq-a" id="cf0" role="region" aria-labelledby="cfq0" hidden><p>Text us within 24 hours and we come back to re-clean that area for free. That's our example 24-hour re-clean promise.</p></div></div><div class="faq-item"><h3><button type="button" class="faq-q" aria-expanded="false" aria-controls="cf1" id="cfq1">How is the price calculated?<span class="pm" aria-hidden="true"></span></button></h3><div class="faq-a" id="cf1" role="region" aria-labelledby="cfq1" hidden><p>By home size, bedrooms, bathrooms, clean type and add-ons. Recurring plans get a discount. The instant quote gives you a range, and we confirm the final price before we book.</p></div></div></div></div>
+</aside></div></section>
+</main>
+<footer class="site-foot"><div class="wrap foot-grid">
+<div><a class="brand light" href="index.html" aria-label="Catalina Clean Co. home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3l4.2 11.8L36 19l-11.8 4.2L20 35l-4.2-11.8L4 19l11.8-4.2z" fill="currentColor"/></svg></span><span><b>Catalina Clean Co.</b><small>Home cleaning · Tucson</small></span></a>
+<p>Recurring, deep, move-out and post-construction cleaning for homes, rentals and vacation stays across Tucson, Oro Valley, Marana, Vail and the Catalina Foothills.</p></div>
+<div><h2>Pages</h2><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="quote.html">Instant Quote</a></li><li><a href="about.html">About & Reviews</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></div>
+<div><h2>Reach us</h2><ul><li><a href="tel:+15205550183">(520) 555-0183</a></li><li><a href="mailto:hello@example.com">hello@example.com</a></li><li>Cleans Mon–Sat 7am–6pm</li><li>Text &amp; chat answered 24/7</li></ul></div>
+</div><p class="wrap fine">© 2026 Catalina Clean Co. — a fictional business built as a website portfolio example. Phone number, email, reviews, ratings, prices, team and stats are placeholders, not real data.</p></footer>
+<div class="chat" id="chat">
+<button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel"><span class="dot" aria-hidden="true"></span><span class="fab-txt">Chat with us</span><span class="sr-only"> (example after-hours booking assistant)</span></button>
+<section class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden>
+<div class="chat-head"><div><b id="chatTitle">Catalina Clean · Chat</b><small><span class="moon" aria-hidden="true">☾</span> After hours · replies instantly</small></div><button class="chat-x" id="chatClose" type="button" aria-label="Close chat">×</button></div>
+<p class="chat-note">Example after-hours booking assistant (demo, no real messages are sent).</p>
+<div class="chat-log" id="chatLog" aria-live="polite"></div>
+<div class="chat-opts" id="chatOpts"></div>
+</section></div>
+<script src="app.js"></script></body></html>

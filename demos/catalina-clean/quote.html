@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instant Cleaning Quote | Catalina Clean Co. (example site)</title><meta name="description" content="Get an instant example price range for your Tucson house cleaning.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body class="quote">
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-bar" role="note"><span class="demo-tag">Demo</span> Portfolio example: Catalina Clean Co. is a fictional Tucson business. All names, reviews, ratings, prices, team members and stats are example content.</div>
+<header class="site-head"><div class="wrap head-in">
+<a class="brand" href="index.html" aria-label="Catalina Clean Co. home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3l4.2 11.8L36 19l-11.8 4.2L20 35l-4.2-11.8L4 19l11.8-4.2z" fill="currentColor"/></svg></span><span><b>Catalina Clean Co.</b><small>Home cleaning · Tucson</small></span></a>
+<button class="toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+<nav aria-label="Main"><ul id="menu"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="quote.html" aria-current="page">Instant Quote</a></li><li><a href="about.html">About & Reviews</a></li><li><a href="contact.html">Contact</a></li><li class="menu-cta"><a class="btn btn-lemon" href="quote.html">Get my price</a></li></ul></nav>
+<a class="btn btn-lemon head-cta" href="quote.html">Get my price</a></div></header>
+<main id="main">
+
+<section class="page-hero slim"><div class="wrap"><p class="eyebrow">Instant cleaning quote</p><h1>Your price in 30 seconds</h1><p class="lead">Tell us about your home. The range updates as you go, then send it straight to booking. <span class="ex-tag">Example pricing</span></p></div></section>
+<section class="sec tight"><div class="wrap est-grid">
+<form id="estForm" class="est card" aria-label="Cleaning quote calculator" novalidate>
+<fieldset><legend><span class="n">1</span> Your home</legend>
+<div class="stepper-row">
+<div class="stepper"><span class="st-l" id="bedL">Bedrooms</span><div class="st-c"><button type="button" class="st-b" data-step="beds" data-d="-1" aria-label="Fewer bedrooms">−</button><output id="bedsOut" aria-labelledby="bedL" aria-live="polite">3</output><button type="button" class="st-b" data-step="beds" data-d="1" aria-label="More bedrooms">+</button></div><input type="hidden" name="beds" id="beds" value="3"></div>
+<div class="stepper"><span class="st-l" id="bathL">Bathrooms</span><div class="st-c"><button type="button" class="st-b" data-step="baths" data-d="-0.5" aria-label="Fewer bathrooms">−</button><output id="bathsOut" aria-labelledby="bathL" aria-live="polite">2</output><button type="button" class="st-b" data-step="baths" data-d="0.5" aria-label="More bathrooms">+</button></div><input type="hidden" name="baths" id="baths" value="2"></div>
+</div>
+<label class="range-l" for="sqft">Square feet <output id="sqftOut" for="sqft">1,600 sq ft</output></label>
+<input type="range" id="sqft" name="sqft" min="500" max="5000" step="100" value="1600">
+<div class="range-ends" aria-hidden="true"><span>500</span><span>5,000+</span></div>
+</fieldset>
+<fieldset><legend><span class="n">2</span> Type of clean</legend><div class="opts four">
+<label class="opt"><input type="radio" name="type" value="standard" checked><span>Standard<small>Regular upkeep</small></span></label><label class="opt"><input type="radio" name="type" value="deep"><span>Deep<small>Top-to-bottom</small></span></label><label class="opt"><input type="radio" name="type" value="moveout"><span>Move-in/out<small>Empty home</small></span></label><label class="opt"><input type="radio" name="type" value="postcon"><span>Post-construction<small>Remodel dust</small></span></label>
+</div></fieldset>
+<fieldset><legend><span class="n">3</span> How often?</legend><div class="opts four" id="freqOpts">
+<label class="opt"><input type="radio" name="freq" value="weekly"><span>Weekly<small>Save 20%</small></span></label><label class="opt"><input type="radio" name="freq" value="biweekly" checked><span>Biweekly<small>Save 15%</small></span></label><label class="opt"><input type="radio" name="freq" value="monthly"><span>Monthly<small>Save 10%</small></span></label><label class="opt"><input type="radio" name="freq" value="once"><span>One-time<small>No discount</small></span></label>
+</div><p class="hint" id="freqHint" hidden>Move-out and post-construction cleans are one-time visits.</p></fieldset>
+<fieldset><legend><span class="n">4</span> Add-ons</legend><div class="opts adds">
+<label class="opt chk"><input type="checkbox" name="add" value="oven"><span>Inside oven<small>+$35*</small></span></label><label class="opt chk"><input type="checkbox" name="add" value="fridge"><span>Inside fridge<small>+$35*</small></span></label><label class="opt chk"><input type="checkbox" name="add" value="windows"><span>Inside windows<small>+$45*</small></span></label><label class="opt chk"><input type="checkbox" name="add" value="baseboards"><span>Baseboards<small>+$40*</small></span></label><label class="opt chk"><input type="checkbox" name="add" value="patio"><span>Patio / dust-storm wipe-down<small>+$55*</small></span></label><label class="opt chk"><input type="checkbox" name="add" value="hardwater"><span>Hard-water glass<small>+$40*</small></span></label><label class="opt chk"><input type="checkbox" name="add" value="cabinets"><span>Inside cabinets<small>+$50*</small></span></label>
+</div></fieldset>
+<fieldset><legend><span class="n">5</span> Pets</legend><div class="opts three">
+<label class="opt"><input type="radio" name="pets" value="none" checked><span>No pets</span></label><label class="opt"><input type="radio" name="pets" value="one"><span>1 pet<small>+$15*</small></span></label><label class="opt"><input type="radio" name="pets" value="many"><span>2+ pets<small>+$25*</small></span></label>
+</div></fieldset>
+<p class="tiny">*Example prices for a fictional business. Final price confirmed before booking.</p>
+</form>
+<aside class="result card" id="result" aria-labelledby="resTitle">
+<p class="eyebrow">Your estimate <span class="ex-tag">Example</span></p>
+<h2 id="resTitle">Standard clean · biweekly</h2>
+<p class="big-price" id="rangeOut" aria-live="polite">$—</p>
+<p class="per" id="perOut">per visit</p>
+<dl class="stats">
+<div><dt>Time on site</dt><dd id="hrsOut">—</dd></div>
+<div><dt>Crew size</dt><dd id="crewOut">—</dd></div>
+<div><dt>Plan discount</dt><dd id="discOut">—</dd></div>
+<div><dt>Add-ons</dt><dd id="addOut">—</dd></div>
+</dl>
+<div class="crew-viz" id="crewViz" aria-hidden="true"></div>
+<p class="rec" id="rec" aria-live="polite"></p>
+<a class="btn btn-lemon btn-lg block" id="bookBtn" href="contact.html">Book this clean</a>
+<p class="tiny">Sends your selections to the booking form. Nothing is submitted yet.</p>
+</aside>
+</div></section>
+<div class="mobile-bar" id="mobileBar" aria-hidden="true"><div><small>Example estimate</small><b id="mbPrice">$—</b></div><a class="btn btn-lemon" id="mbBook" href="contact.html" tabindex="-1">Book</a></div>
+</main>
+<footer class="site-foot"><div class="wrap foot-grid">
+<div><a class="brand light" href="index.html" aria-label="Catalina Clean Co. home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3l4.2 11.8L36 19l-11.8 4.2L20 35l-4.2-11.8L4 19l11.8-4.2z" fill="currentColor"/></svg></span><span><b>Catalina Clean Co.</b><small>Home cleaning · Tucson</small></span></a>
+<p>Recurring, deep, move-out and post-construction cleaning for homes, rentals and vacation stays across Tucson, Oro Valley, Marana, Vail and the Catalina Foothills.</p></div>
+<div><h2>Pages</h2><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="quote.html" aria-current="page">Instant Quote</a></li><li><a href="about.html">About & Reviews</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h2>Reach us</h2><ul><li><a href="tel:+15205550183">(520) 555-0183</a></li><li><a href="mailto:hello@example.com">hello@example.com</a></li><li>Cleans Mon–Sat 7am–6pm</li><li>Text &amp; chat answered 24/7</li></ul></div>
+</div><p class="wrap fine">© 2026 Catalina Clean Co. — a fictional business built as a website portfolio example. Phone number, email, reviews, ratings, prices, team and stats are placeholders, not real data.</p></footer>
+<div class="chat" id="chat">
+<button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel"><span class="dot" aria-hidden="true"></span><span class="fab-txt">Chat with us</span><span class="sr-only"> (example after-hours booking assistant)</span></button>
+<section class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden>
+<div class="chat-head"><div><b id="chatTitle">Catalina Clean · Chat</b><small><span class="moon" aria-hidden="true">☾</span> After hours · replies instantly</small></div><button class="chat-x" id="chatClose" type="button" aria-label="Close chat">×</button></div>
+<p class="chat-note">Example after-hours booking assistant (demo, no real messages are sent).</p>
+<div class="chat-log" id="chatLog" aria-live="polite"></div>
+<div class="chat-opts" id="chatOpts"></div>
+</section></div>
+<script src="app.js"></script></body></html>
