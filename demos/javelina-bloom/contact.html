@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Javelina &amp; Bloom Landscapes (example)</title>
+<meta name="description" content="Book a free design walk with Javelina & Bloom Landscapes (fictional example).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-ribbon" role="note">Portfolio example — Javelina &amp; Bloom is a fictional business. Names, reviews, prices and stats are placeholders.</div>
+<header class="site-head"><div class="wrap head-in">
+<a class="brand" href="index.html" aria-label="Javelina &amp; Bloom Landscapes home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#2b2238"/><circle cx="31" cy="16" r="6" fill="#e8a33d"/><path d="M6 36c6-5 12-6 18-4s12 2 18-3v8a20 20 0 0 1-36 0z" fill="#c65d3b"/><path d="M20 34V16a3 3 0 0 1 6 0v18M14 26v-5a2.5 2.5 0 0 1 5 0v6h1M32 25v-4a2.5 2.5 0 0 0-5 0v6h-1" fill="none" stroke="#8fb996" stroke-width="3.2" stroke-linecap="round"/></svg><span><b>Javelina &amp; Bloom</b><small>Desert landscapes · Tucson</small></span></a>
+<button class="toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+<nav aria-label="Main"><ul id="menu"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="estimate.html">Instant Estimate</a></li><li><a href="about.html">About &amp; Reviews</a></li><li><a href="contact.html" aria-current="page">Contact</a></li><li class="menu-cta"><a class="btn btn-sun" href="estimate.html">Price my yard</a></li></ul></nav>
+<a class="btn btn-sun head-cta" href="estimate.html">Price my yard</a></div></header>
+<main id="main" tabindex="-1">
+
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Contact</p><h1>Book your free design walk</h1><p class="lede">Tell us a bit about the yard. We reply within one business hour — and texts after hours get an instant reply from our after-hours assistant.</p></div></section>
+<section class="sec sec-tight"><div class="wrap contact-grid">
+<form class="form" id="contactForm" novalidate aria-describedby="formNote">
+<p class="prefill-note" id="prefillNote" hidden role="status"></p>
+<div class="row2">
+<div class="field"><label for="name">Full name <span aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><p class="err" id="name-err"></p></div>
+<div class="field"><label for="phone">Mobile phone <span aria-hidden="true">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="phone-err"><p class="err" id="phone-err"></p></div></div>
+<div class="row2">
+<div class="field"><label for="email">Email <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><p class="err" id="email-err"></p></div>
+<div class="field"><label for="zip">ZIP code <span aria-hidden="true">*</span></label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="zip-hint zip-err"><p class="hint" id="zip-hint">Tucson-area ZIPs (856xx / 857xx)</p><p class="err" id="zip-err"></p></div></div>
+<div class="row2">
+<div class="field"><label for="job">Project <span aria-hidden="true">*</span></label><select id="job" name="job" required aria-describedby="job-err"><option value="">Choose one…</option><option>Xeriscape conversion</option><option>Drip irrigation</option><option>Monsoon drainage</option><option>Patio / DG / hardscape</option><option>Yard care plan</option><option>Full yard makeover</option></select><p class="err" id="job-err"></p></div>
+<div class="field"><label for="date">Preferred design-walk date <span aria-hidden="true">*</span></label><input id="date" name="date" type="date" required aria-describedby="date-err"><p class="err" id="date-err"></p></div></div>
+<div class="field"><label for="msg">Anything we should know?</label><textarea id="msg" name="msg" rows="5" placeholder="HOA name, gate width, dogs, drainage problems…"></textarea></div>
+<div class="field check"><input type="checkbox" id="consent" name="consent" aria-describedby="consent-err"><label for="consent">It's OK to text me about this request. Reply STOP anytime. <span aria-hidden="true">*</span></label><p class="err" id="consent-err"></p></div>
+<button class="btn btn-terra" type="submit">Request my design walk</button>
+<p class="fine-note" id="formNote">Demo form — nothing is sent anywhere. Fields marked * are required.</p>
+<div class="success" id="formSuccess" role="status" tabindex="-1" hidden></div>
+</form>
+<aside class="contact-side">
+<div class="info-card"><h2>Reach us</h2><ul><li><b>Call / text</b> <a href="tel:+15205550148">(520) 555-0148</a> <span class="ex">example</span></li><li><b>Email</b> <a href="mailto:hello@example.com">hello@example.com</a></li><li><b>Crew hours</b> Mon–Sat, 6am–3pm summer · 7am–4pm winter</li><li><b>Service area</b> Tucson, Oro Valley, Marana, Vail, Sahuarita, Green Valley, Catalina Foothills</li></ul></div>
+<div class="info-card dusk"><h2>Storm damage?</h2><p>Washed-out DG or water against the slab after a monsoon storm? Text a photo and the word <b>STORM</b> — urgent requests go straight to the owner. <span class="ex">example</span></p></div>
+</aside></div></section>
+
+</main>
+<footer class="site-foot"><div class="wrap foot-grid">
+<div><a class="brand light" href="index.html" aria-label="Javelina &amp; Bloom Landscapes home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#2b2238"/><circle cx="31" cy="16" r="6" fill="#e8a33d"/><path d="M6 36c6-5 12-6 18-4s12 2 18-3v8a20 20 0 0 1-36 0z" fill="#c65d3b"/><path d="M20 34V16a3 3 0 0 1 6 0v18M14 26v-5a2.5 2.5 0 0 1 5 0v6h1M32 25v-4a2.5 2.5 0 0 0-5 0v6h-1" fill="none" stroke="#8fb996" stroke-width="3.2" stroke-linecap="round"/></svg><span><b>Javelina &amp; Bloom</b><small>Desert landscapes · Tucson</small></span></a>
+<p>Xeriscape conversions, drip irrigation, decomposed granite, native planting and monsoon drainage for homes and HOAs across Tucson, Oro Valley, Marana, Vail, Sahuarita and the Catalina Foothills.</p></div>
+<div><h2>Pages</h2><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="estimate.html">Instant Estimate</a></li><li><a href="about.html">About &amp; Reviews</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></div>
+<div><h2>Reach us</h2><ul><li><a href="tel:+15205550148">(520) 555-0148</a></li><li><a href="mailto:hello@example.com">hello@example.com</a></li><li>Crews Mon–Sat, 6am–3pm (summer) / 7am–4pm (winter)</li><li>Texts &amp; chat answered 24/7</li></ul></div>
+</div><p class="wrap fine">© 2026 Javelina &amp; Bloom Landscapes — a fictional business built as a website portfolio example. Phone number, email, license number, reviews, ratings, prices, team and stats are placeholders, not real data.</p></footer>
+<div class="chat" id="chat">
+<button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel"><span class="dot" aria-hidden="true"></span><span class="fab-txt">Questions? Chat</span><span class="sr-only"> (example after-hours assistant)</span></button>
+<section class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden>
+<div class="chat-top"><div><h2 id="chatTitle">Javelina &amp; Bloom</h2><p>After-hours assistant · example demo</p></div><button class="chat-x" id="chatClose" type="button" aria-label="Close chat">×</button></div>
+<div class="chat-log" id="chatLog" aria-live="polite"></div>
+<div class="chat-opts" id="chatOpts" role="group" aria-label="Chat replies"></div>
+</section></div>
+<script src="app.js"></script>
+</body>
+</html>
