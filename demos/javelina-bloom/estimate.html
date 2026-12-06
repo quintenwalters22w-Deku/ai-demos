@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant Estimate | Javelina &amp; Bloom Landscapes (example)</title>
+<meta name="description" content="Price a Tucson xeriscape in under a minute with example ranges and water savings.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-ribbon" role="note">Portfolio example — Javelina &amp; Bloom is a fictional business. Names, reviews, prices and stats are placeholders.</div>
+<header class="site-head"><div class="wrap head-in">
+<a class="brand" href="index.html" aria-label="Javelina &amp; Bloom Landscapes home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#2b2238"/><circle cx="31" cy="16" r="6" fill="#e8a33d"/><path d="M6 36c6-5 12-6 18-4s12 2 18-3v8a20 20 0 0 1-36 0z" fill="#c65d3b"/><path d="M20 34V16a3 3 0 0 1 6 0v18M14 26v-5a2.5 2.5 0 0 1 5 0v6h1M32 25v-4a2.5 2.5 0 0 0-5 0v6h-1" fill="none" stroke="#8fb996" stroke-width="3.2" stroke-linecap="round"/></svg><span><b>Javelina &amp; Bloom</b><small>Desert landscapes · Tucson</small></span></a>
+<button class="toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+<nav aria-label="Main"><ul id="menu"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="estimate.html" aria-current="page">Instant Estimate</a></li><li><a href="about.html">About &amp; Reviews</a></li><li><a href="contact.html">Contact</a></li><li class="menu-cta"><a class="btn btn-sun" href="estimate.html">Price my yard</a></li></ul></nav>
+<a class="btn btn-sun head-cta" href="estimate.html">Price my yard</a></div></header>
+<main id="main" tabindex="-1">
+
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Instant estimate · design planner</p><h1>Price your desert yard in under a minute</h1><p class="lede">Slide, tick, done. You'll get an <strong>example</strong> price range, a line-by-line breakdown and an example water-savings figure — then send it to us for a free design walk.</p></div></section>
+<section class="sec sec-tight"><div class="wrap est-grid">
+<form class="est" id="est" aria-describedby="estNote" novalidate>
+<fieldset><legend>1. Which yard?</legend>
+<div class="seg" role="radiogroup" aria-label="Yard area">
+<label><input type="radio" name="area" value="front" checked><span>Front yard</span></label>
+<label><input type="radio" name="area" value="back"><span>Backyard</span></label>
+<label><input type="radio" name="area" value="both"><span>Both</span></label></div>
+<label class="slider-lbl" for="sqft">Approximate size: <output id="sqftOut" for="sqft">1,200 sq ft</output></label>
+<input type="range" id="sqft" name="sqft" min="200" max="6000" step="50" value="1200" aria-describedby="sqftHint">
+<p class="hint" id="sqftHint">Tip: a typical Tucson front yard is 800–1,500 sq ft. Not sure? Pace it out — one big step ≈ 3 ft.</p></fieldset>
+<fieldset><legend>2. What's there now?</legend>
+<div class="seg" role="radiogroup" aria-label="Current yard">
+<label><input type="radio" name="now" value="lawn" checked><span>Grass lawn</span></label>
+<label><input type="radio" name="now" value="dirt"><span>Bare dirt / weeds</span></label>
+<label><input type="radio" name="now" value="rock"><span>Old rock yard</span></label></div></fieldset>
+<fieldset><legend>3. Project types</legend><div class="opts">
+<label class="opt"><input type="checkbox" name="type" value="xeri" checked><span><b>Xeriscape conversion</b><small>Remove, regrade, barrier, DG/rock</small></span></label>
+<label class="opt"><input type="checkbox" name="type" value="drip" checked><span><b>Drip irrigation</b><small>New zones or sprinkler-to-drip</small></span></label>
+<label class="opt"><input type="checkbox" name="type" value="plants" checked><span><b>Native planting</b><small>Shrubs, accents, a shade tree</small></span></label>
+<label class="opt"><input type="checkbox" name="type" value="drain"><span><b>Monsoon drainage</b><small>Dry creek bed, swale or French drain</small></span></label>
+<label class="opt"><input type="checkbox" name="type" value="hard"><span><b>Patio / DG path</b><small>Flagstone, pavers or stabilized DG</small></span></label>
+</div><p class="hint err" id="typeErr" hidden>Pick at least one project type.</p></fieldset>
+<fieldset><legend>4. Add-ons</legend><div class="opts">
+<label class="opt"><input type="checkbox" name="add" value="boulders"><span><b>Accent boulders</b><small>3 machine-placed boulders</small></span></label>
+<label class="opt"><input type="checkbox" name="add" value="lights"><span><b>Low-voltage lighting</b><small>6 path / uplights</small></span></label>
+<label class="opt"><input type="checkbox" name="add" value="smart"><span><b>Weather-aware controller</b><small>Skips watering after rain</small></span></label>
+<label class="opt"><input type="checkbox" name="add" value="basin"><span><b>Rain-harvesting basins</b><small>2 sunken basins at trees</small></span></label>
+<label class="opt"><input type="checkbox" name="add" value="hoa"><span><b>HOA plan packet</b><small>Drawing, plant list, rock samples</small></span></label>
+<label class="opt"><input type="checkbox" name="add" value="care"><span><b>First-year care plan</b><small>Quarterly visits, 4 total</small></span></label>
+</div></fieldset>
+<fieldset><legend>5. Site conditions</legend>
+<label class="sel-lbl" for="access">Access for equipment</label>
+<select id="access" name="access"><option value="1">Easy — open side yard</option><option value="1.08">Tight — gate under 4 ft</option><option value="1.15">Hard — slope or no side access</option></select></fieldset>
+<p class="fine-note" id="estNote">Example pricing for a fictional business — not a quote. Real prices depend on the site visit.</p>
+</form>
+<aside class="result" id="result" aria-labelledby="resT">
+<p class="ex big">example estimate</p>
+<h2 id="resT">Your ballpark</h2>
+<p class="range" id="rangeOut" aria-live="polite">—</p>
+<p class="sub" id="daysOut">—</p>
+<div class="save-box"><span>Example water savings</span><b id="galOut">—</b><small id="billOut">—</small><div class="meter" aria-hidden="true"><i id="meterFill"></i></div></div>
+<h3>Breakdown</h3><ul class="breakdown" id="breakdown"></ul>
+<p class="rec" id="rec"></p>
+<button class="btn btn-sun wide" type="button" id="sendBtn">Send this to Javelina &amp; Bloom</button>
+<p class="fine-note">Savings use an example rate of 30 gal/sq ft/yr saved for lawn removal and an example water cost of $0.012/gal. Your bill will vary.</p>
+</aside></div></section>
+<div class="mobile-bar" id="mobileBar" aria-hidden="true"><span>Example: <b id="mbPrice">—</b></span><a class="btn btn-sun btn-small" href="#result" tabindex="-1">See breakdown</a></div>
+
+</main>
+<footer class="site-foot"><div class="wrap foot-grid">
+<div><a class="brand light" href="index.html" aria-label="Javelina &amp; Bloom Landscapes home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#2b2238"/><circle cx="31" cy="16" r="6" fill="#e8a33d"/><path d="M6 36c6-5 12-6 18-4s12 2 18-3v8a20 20 0 0 1-36 0z" fill="#c65d3b"/><path d="M20 34V16a3 3 0 0 1 6 0v18M14 26v-5a2.5 2.5 0 0 1 5 0v6h1M32 25v-4a2.5 2.5 0 0 0-5 0v6h-1" fill="none" stroke="#8fb996" stroke-width="3.2" stroke-linecap="round"/></svg><span><b>Javelina &amp; Bloom</b><small>Desert landscapes · Tucson</small></span></a>
+<p>Xeriscape conversions, drip irrigation, decomposed granite, native planting and monsoon drainage for homes and HOAs across Tucson, Oro Valley, Marana, Vail, Sahuarita and the Catalina Foothills.</p></div>
+<div><h2>Pages</h2><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="estimate.html" aria-current="page">Instant Estimate</a></li><li><a href="about.html">About &amp; Reviews</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h2>Reach us</h2><ul><li><a href="tel:+15205550148">(520) 555-0148</a></li><li><a href="mailto:hello@example.com">hello@example.com</a></li><li>Crews Mon–Sat, 6am–3pm (summer) / 7am–4pm (winter)</li><li>Texts &amp; chat answered 24/7</li></ul></div>
+</div><p class="wrap fine">© 2026 Javelina &amp; Bloom Landscapes — a fictional business built as a website portfolio example. Phone number, email, license number, reviews, ratings, prices, team and stats are placeholders, not real data.</p></footer>
+<div class="chat" id="chat">
+<button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel"><span class="dot" aria-hidden="true"></span><span class="fab-txt">Questions? Chat</span><span class="sr-only"> (example after-hours assistant)</span></button>
+<section class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden>
+<div class="chat-top"><div><h2 id="chatTitle">Javelina &amp; Bloom</h2><p>After-hours assistant · example demo</p></div><button class="chat-x" id="chatClose" type="button" aria-label="Close chat">×</button></div>
+<div class="chat-log" id="chatLog" aria-live="polite"></div>
+<div class="chat-opts" id="chatOpts" role="group" aria-label="Chat replies"></div>
+</section></div>
+<script src="app.js"></script>
+</body>
+</html>
