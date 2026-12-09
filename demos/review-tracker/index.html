@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reputation Dashboard - Demo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="banner" id="banner">Demo: example business and data. Nothing here is a real customer or a real result.</div>
+
+<section id="login" class="login" hidden>
+  <form class="login-card" id="loginForm">
+    <div class="logo"><span class="logo-mark">&#9733;</span> ReviewHub</div>
+    <h1>Sign in</h1>
+    <p class="muted">Demo mode: type anything to continue.</p>
+    <label>Email<input id="loginEmail" type="text" placeholder="you@yourbusiness.com" autocomplete="off"></label>
+    <label>Password<input id="loginPass" type="password" placeholder="Anything works" autocomplete="off"></label>
+    <button class="btn primary block" type="submit" id="loginBtn">Sign in</button>
+    <p class="tiny muted">Example business: Saguaro Ridge Plumbing &amp; Heating (made up for this demo).</p>
+  </form>
+</section>
+
+<div id="app" class="app" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><span class="logo-mark">&#9733;</span> ReviewHub</div>
+    <div class="biz-chip"><strong id="bizName"></strong><span class="tiny muted">Example business</span></div>
+    <nav id="nav">
+      <button data-view="dashboard" class="active"><span class="ico">&#9638;</span><span class="lbl">Dashboard</span></button>
+      <button data-view="inbox"><span class="ico">&#9993;</span><span class="lbl">Reviews</span><span class="badge" id="unansweredBadge">0</span></button>
+      <button data-view="requests"><span class="ico">&#10148;</span><span class="lbl">Requests</span></button>
+      <button data-view="settings"><span class="ico">&#9881;</span><span class="lbl">Settings</span></button>
+    </nav>
+    <div class="side-foot">
+      <button class="btn ghost small" id="resetBtn">Reset demo</button>
+      <button class="btn ghost small" id="logoutBtn">Sign out</button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <h2 id="viewTitle">Dashboard</h2>
+      <div class="top-actions">
+        <button class="btn ghost small mobile-only" id="resetBtnM">Reset demo</button>
+        <button class="btn ghost small mobile-only" id="logoutBtnM">Sign out</button>
+        <span class="avatar" title="Dana Whitfield (example)">DW</span>
+      </div>
+    </header>
+    <div id="view" class="view"></div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
