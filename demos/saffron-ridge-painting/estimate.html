@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painting Estimate | Saffron Ridge Painting &amp; Stucco (example)</title>
+<meta name="description" content="Build an example painting ballpark in 60 seconds: rooms, exterior, stucco, cabinets, color consult.">
+<meta name="theme-color" content="#1d2b4a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-ribbon" role="note">Portfolio example — Saffron Ridge is a fictional business. Names, reviews, ratings, prices and stats are placeholders.</div>
+<header class="site-head"><div class="wrap head-in">
+<a class="brand" href="index.html" aria-label="Saffron Ridge Painting &amp; Stucco home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1" y="1" width="46" height="46" rx="14" fill="#1d2b4a"/><path d="M8 34 20 18l7 9 5-6 8 13z" fill="#e9a23b"/><path d="M8 34h32" stroke="#f6efe3" stroke-width="2.4" stroke-linecap="round"/><rect x="29" y="8" width="11" height="6" rx="2" fill="#2f9c95"/><path d="M34.5 14v5" stroke="#f6efe3" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>Saffron Ridge</b><small>Painting &amp; Stucco · Tucson</small></span></a>
+<button class="toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+<nav aria-label="Main"><ul id="menu"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="estimate.html" aria-current="page">Estimate</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li class="menu-cta"><a class="btn btn-saffron" href="estimate.html">Get a ballpark</a></li></ul></nav>
+<a class="btn btn-saffron head-cta" href="estimate.html">Get a ballpark</a></div></header>
+<main id="main" tabindex="-1">
+
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Estimate tool</p><h1>Your painting ballpark, live.</h1><p class="lead">Pick what you're painting and watch the example range update. Real prices come after a free walk-through. <span class="ex">example pricing</span></p></div></section>
+<section class="sec est-sec"><div class="wrap est">
+<form class="est-form" id="estForm" aria-describedby="estNote">
+<fieldset><legend>1 · What are we painting?</legend><div class="opts three">
+<label class="opt" for="doInt"><input type="checkbox" id="doInt" checked><span><b>Interior</b><small>Walls, ceilings, trim</small></span></label><label class="opt" for="doExt"><input type="checkbox" id="doExt"><span><b>Exterior</b><small>Stucco body, trim, fascia</small></span></label><label class="opt" for="doCab"><input type="checkbox" id="doCab"><span><b>Cabinets</b><small>Kitchen or bath</small></span></label></div></fieldset>
+
+<fieldset id="intSet"><legend>2 · Interior</legend>
+<div class="row2"><div class="field"><label for="rooms">Number of rooms</label><div class="stepper"><button type="button" class="step" data-t="rooms" data-d="-1" aria-label="Fewer rooms">−</button><input id="rooms" type="number" min="1" max="20" value="3" inputmode="numeric"><button type="button" class="step" data-t="rooms" data-d="1" aria-label="More rooms">+</button></div></div>
+<div class="field"><label for="roomSize">Average room size</label><select id="roomSize"><option value="120">Small · ~120 sq ft</option><option value="180" selected>Medium · ~180 sq ft</option><option value="280">Large · ~280 sq ft</option></select></div></div>
+<div class="opts three"><label class="opt" for="ceil"><input type="checkbox" id="ceil"><span><b>Ceilings too</b><small>Flat white, 2 coats</small></span></label><label class="opt" for="trim"><input type="checkbox" id="trim"><span><b>Trim &amp; doors</b><small>Baseboards, casings</small></span></label><label class="opt" for="dark"><input type="checkbox" id="dark"><span><b>Big color change</b><small>Dark → light needs primer</small></span></label></div>
+</fieldset>
+
+<fieldset id="extSet" hidden><legend>3 · Exterior</legend>
+<div class="field"><label for="sqft">Home size: <output id="sqftOut" for="sqft">1,800</output> sq ft</label><input type="range" id="sqft" min="900" max="4500" step="100" value="1800"></div>
+<div class="opts two"><label class="opt"><input type="radio" name="story" value="1" checked><span><b>Single story</b><small>Most Tucson ranch homes</small></span></label><label class="opt"><input type="radio" name="story" value="2"><span><b>Two story</b><small>Ladders + lift time</small></span></label></div>
+<p class="sub-legend" id="stuccoLbl">Stucco condition</p>
+<div class="opts four" role="radiogroup" aria-labelledby="stuccoLbl"><label class="opt"><input type="radio" name="stucco" value="0" checked><span><b>Good</b><small>No visible cracks</small></span></label><label class="opt"><input type="radio" name="stucco" value="1"><span><b>Hairline</b><small>Thin spider cracks</small></span></label><label class="opt"><input type="radio" name="stucco" value="2"><span><b>Moderate</b><small>Coin-width cracks</small></span></label><label class="opt"><input type="radio" name="stucco" value="3"><span><b>Major</b><small>Patches, bubbling</small></span></label></div>
+<div class="opts two"><label class="opt" for="elasto"><input type="checkbox" id="elasto"><span><b>Elastomeric coating</b><small>Thick, crack-bridging</small></span></label><label class="opt" for="walls"><input type="checkbox" id="walls"><span><b>Garden walls &amp; gates</b><small>Perimeter + wrought iron</small></span></label></div>
+</fieldset>
+
+<fieldset id="cabSet" hidden><legend>4 · Cabinets</legend>
+<div class="field"><label for="doors">Doors + drawer fronts: <output id="doorsOut" for="doors">24</output></label><input type="range" id="doors" min="8" max="60" step="1" value="24"></div>
+</fieldset>
+
+<fieldset><legend>5 · Extras</legend><div class="opts two"><label class="opt" for="consult"><input type="checkbox" id="consult"><span><b>Color consultation</b><small>Sample boards on your walls</small></span></label><label class="opt" for="hoa"><input type="checkbox" id="hoa"><span><b>HOA color match</b><small>Palette + review packet</small></span></label></div></fieldset>
+<p class="fine-note" id="estNote">Example ballpark only, for a fictional business. Not a quote.</p>
+</form>
+
+<aside class="est-result" id="result" aria-labelledby="resTitle">
+<p class="eyebrow">Example ballpark</p><h2 id="resTitle" class="sr-only">Estimate result</h2>
+<p class="big" id="estRange" aria-live="polite" aria-atomic="true">$0</p>
+<p class="days" id="estDays"></p>
+<ul class="lines" id="estLines"></ul>
+<div class="swatchbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<p class="tip" id="estTip" aria-live="polite"></p>
+<a class="btn btn-saffron btn-block" id="estSend" href="contact.html">Send this to the crew</a>
+<p class="fine-note">Labeled example — prices invented for a portfolio demo.</p>
+</aside>
+</div></section>
+<div class="mobile-bar" id="mobileBar" aria-hidden="true"><span>Example ballpark</span><b id="mbPrice">$0</b><a href="#result" tabindex="-1">Details</a></div>
+
+</main>
+<footer class="site-foot"><div class="wrap foot-grid">
+<div><a class="brand light" href="index.html" aria-label="Saffron Ridge Painting &amp; Stucco home"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1" y="1" width="46" height="46" rx="14" fill="#1d2b4a"/><path d="M8 34 20 18l7 9 5-6 8 13z" fill="#e9a23b"/><path d="M8 34h32" stroke="#f6efe3" stroke-width="2.4" stroke-linecap="round"/><rect x="29" y="8" width="11" height="6" rx="2" fill="#2f9c95"/><path d="M34.5 14v5" stroke="#f6efe3" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>Saffron Ridge</b><small>Painting &amp; Stucco · Tucson</small></span></a>
+<p>Interior and exterior painting, elastomeric stucco coatings, cabinet refinishing and HOA color matching for homes across Tucson, Oro Valley, Marana, Vail, Sahuarita and the Catalina Foothills.</p></div>
+<div><h2>Pages</h2><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="estimate.html" aria-current="page">Estimate</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h2>Reach us</h2><ul><li><a href="tel:+15205550163">(520) 555-0163</a> <span class="ex">example</span></li><li><a href="mailto:hello@example.com">hello@example.com</a></li><li>Mon–Sat · 6am–4pm</li><li>AZ ROC #000000 <span class="ex">placeholder</span></li></ul></div>
+</div><div class="wrap foot-base"><p>© 2026 Saffron Ridge Painting &amp; Stucco — a fictional business created as a portfolio example. Not a real company; nothing on this site is a real offer.</p></div></footer>
+
+<button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chat" aria-label="Ask us — open website assistant"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z" fill="currentColor"/></svg><span>Ask us</span></button>
+<section class="chat" id="chat" aria-label="Website assistant (demo)" hidden>
+<div class="chat-head"><div><b>Saffron Ridge assistant</b><small>Demo · runs in your browser only</small></div><button type="button" class="chat-x" id="chatClose" aria-label="Close assistant">×</button></div>
+<div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+<div class="chat-quick" id="chatQuick"></div>
+<form class="chat-form" id="chatForm"><label for="chatInput" class="sr-only">Type a question</label><input id="chatInput" autocomplete="off" placeholder="Ask about price, stucco, HOA colors…"><button class="btn btn-saffron" type="submit">Send</button></form>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
