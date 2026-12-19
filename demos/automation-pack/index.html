@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Automation Pack for Trades: Every Automation Working Together | Quinten Walters</title>
+<meta name="description" content="A virtual receptionist, missed-call text-back, website chat, lead recovery, review requests and workflow automation built to work as one system for plumbers, HVAC, roofers, electricians and service businesses nationwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-banner" role="note">Demo page: every business, message, number and result shown is example content, not a real customer or result.</div>
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Quinten Walters, back to top"><span class="logo" aria-hidden="true">QW</span>Quinten Walters<span class="sub">The Automation Pack</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#build">Build your pack</a>
+      <a href="#day">Day in the life</a>
+      <a href="#calc">Time math</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-red sm" href="#contact">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>For trades &amp; service businesses nationwide</p>
+      <h1 id="hero-h">Every automation. <span class="red">Working together.</span></h1>
+      <p class="lead">One tool fixes one leak. The Pack connects all of them: calls get answered, missed calls get a text, website visitors get a reply, old quotes get followed up, finished jobs get a review request, and the busywork runs itself. You get your evenings back.</p>
+      <div class="cta-row">
+        <a class="btn btn-red" href="#build">Build your pack</a>
+        <a class="btn btn-ghost" href="#day">See a day with vs. without</a>
+      </div>
+      <ul class="hero-points">
+        <li>Built and set up for you</li>
+        <li>Plain-English reports</li>
+        <li>Monthly care included</li>
+      </ul>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hub">
+        <svg class="hub-lines" viewBox="0 0 400 400"><g>
+          <line x1="200" y1="200" x2="200" y2="40"/><line x1="200" y1="200" x2="339" y2="120"/><line x1="200" y1="200" x2="339" y2="280"/>
+          <line x1="200" y1="200" x2="200" y2="360"/><line x1="200" y1="200" x2="61" y2="280"/><line x1="200" y1="200" x2="61" y2="120"/>
+          <circle class="ring" cx="200" cy="200" r="160"/></g></svg>
+        <div class="core"><b>Your shop</b><span>one system</span></div>
+        <span class="node n1">📞<em>Receptionist</em></span>
+        <span class="node n2">💬<em>Text-back</em></span>
+        <span class="node n3">🌐<em>Chat</em></span>
+        <span class="node n4">🔁<em>Lead recovery</em></span>
+        <span class="node n5">⭐<em>Reviews</em></span>
+        <span class="node n6">⚙️<em>Workflow</em></span>
+      </div>
+      <div class="feed">
+        <p class="feed-h">Live activity <em>example</em></p>
+        <ol id="feed"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip" aria-label="What the Pack includes">
+  <div class="wrap strip-in">
+    <span><b>📞</b> Virtual receptionist</span><span><b>💬</b> Missed-call text-back</span><span><b>🌐</b> Website chat</span><span><b>🔁</b> Lead recovery</span><span><b>⭐</b> Review requests</span><span><b>⚙️</b> Workflow automation</span>
+  </div>
+</section>
+
+<section class="section" id="build" aria-labelledby="build-h">
+  <div class="wrap">
+    <p class="eyebrow">Build your pack</p>
+    <h2 id="build-h">Pick the pieces. See what each one catches.</h2>
+    <p class="sub-lead">Turn automations on and off to see which leaks get covered and how the pieces hand off to each other. Numbers are example estimates for a typical small shop.</p>
+    <div class="builder">
+      <div class="b-controls">
+        <div class="presets" role="group" aria-label="Quick presets">
+          <button type="button" class="chip" data-preset="starter">Starter: text-back + reviews</button>
+          <button type="button" class="chip" data-preset="phones">Phones covered</button>
+          <button type="button" class="chip" data-preset="all">Full Pack</button>
+          <button type="button" class="chip" data-preset="none">Clear</button>
+        </div>
+        <label class="trade-l" for="bTrade">Your trade
+          <select id="bTrade">
+            <option value="plumbing">Plumbing</option><option value="hvac">HVAC</option><option value="roofing">Roofing</option><option value="electrical">Electrical</option><option value="landscaping">Landscaping</option><option value="cleaning">Cleaning</option><option value="pest">Pest control</option>
+          </select>
+        </label>
+        <div class="tiles" role="group" aria-label="Automations in your pack" id="tiles"></div>
+      </div>
+      <div class="b-out" aria-labelledby="out-h">
+        <h3 id="out-h">Your pack <span class="tag">example estimate</span></h3>
+        <div class="cover">
+          <div class="meter" role="meter" aria-label="Leak coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="m-bg"/><circle cx="60" cy="60" r="50" class="m-fg" id="meterArc"/></svg>
+            <b id="covNum">0%</b><span>of leaks covered</span>
+          </div>
+          <dl class="stats">
+            <div><dt>Leads caught / mo</dt><dd id="oLeads">0</dd></div>
+            <div><dt>Hours back / week</dt><dd id="oHours">0</dd></div>
+            <div><dt>New reviews / mo</dt><dd id="oRev">0</dd></div>
+          </dl>
+        </div>
+        <div class="flow-wrap">
+          <p class="mini-h">How your pieces hand off</p>
+          <ol class="flow" id="flow"></ol>
+        </div>
+        <div class="gaps">
+          <p class="mini-h">Still leaking</p>
+          <ul id="gaps"></ul>
+        </div>
+        <p class="b-live sr" id="bLive" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="day" aria-labelledby="day-h">
+  <div class="wrap">
+    <p class="eyebrow">A day in the life</p>
+    <h2 id="day-h">Same shop. Same Tuesday. Two very different evenings.</h2>
+    <p class="sub-lead">Follow an example plumbing shop, <b>Ridgeline Plumbing (example)</b>, through one busy day.</p>
+    <div class="day-tabs" role="tablist" aria-label="Choose a day">
+      <button type="button" role="tab" id="t-without" aria-controls="p-day" aria-selected="true" tabindex="0" data-mode="without">Without the Pack</button>
+      <button type="button" role="tab" id="t-with" aria-controls="p-day" aria-selected="false" tabindex="-1" data-mode="with">With the Pack</button>
+    </div>
+    <div class="day-panel" role="tabpanel" id="p-day" aria-labelledby="t-without" tabindex="0">
+      <ol class="timeline" id="timeline"></ol>
+      <div class="day-sum" id="daySum"></div>
+    </div>
+    <div class="day-ctrl">
+      <button type="button" class="btn btn-ghost-l" id="playDay">▶ Play the day</button>
+      <p class="sr" id="dayLive" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="calc" aria-labelledby="calc-h">
+  <div class="wrap">
+    <p class="eyebrow">Time &amp; money math</p>
+    <h2 id="calc-h">What could the Pack win back for your shop?</h2>
+    <p class="sub-lead">Plug in your own numbers. The recovery rates are example assumptions, not promises. It uses the pieces you picked above.</p>
+    <div class="calc">
+      <form class="c-in" id="calcForm" aria-label="Your numbers" onsubmit="return false">
+        <label for="cCalls">Calls per week <output id="cCallsO" for="cCalls">40</output><input type="range" id="cCalls" min="5" max="200" step="5" value="40"></label>
+        <label for="cMiss">Calls you miss <output id="cMissO" for="cMiss">25%</output><input type="range" id="cMiss" min="5" max="60" step="5" value="25"></label>
+        <label for="cJob">Average job value ($)<input type="number" id="cJob" min="50" max="50000" step="50" value="450" inputmode="numeric"></label>
+        <label for="cClose">Close rate on new leads <output id="cCloseO" for="cClose">40%</output><input type="range" id="cClose" min="10" max="90" step="5" value="40"></label>
+        <label for="cAdmin">Office/admin hours per week <output id="cAdminO" for="cAdmin">10</output><input type="range" id="cAdmin" min="0" max="40" step="1" value="10"></label>
+        <label for="cRate">Your hour is worth ($)<input type="number" id="cRate" min="10" max="500" step="5" value="60" inputmode="numeric"></label>
+        <p class="c-using">Using: <span id="cUsing"></span> <a href="#build">change</a></p>
+      </form>
+      <div class="c-out" aria-live="polite">
+        <p class="tag light">Example estimate</p>
+        <div class="c-big"><span>Extra jobs / month</span><b id="rJobs">0</b></div>
+        <div class="c-big"><span>Extra revenue / month</span><b id="rRev">$0</b></div>
+        <div class="c-big"><span>Hours back / week</span><b id="rHours">0</b></div>
+        <div class="bars-wrap" aria-hidden="true"><div class="cbar"><i id="barAdm"></i></div><small id="barLbl">Share of your admin time handed off</small></div>
+        <p class="c-be" id="rBe"></p>
+        <p class="c-fine">Example assumptions: ~60% of missed calls are new work, the receptionist answers ~85% of calls you'd miss, text-back reaches ~45% of the rest, chat and lead recovery each add leads equal to ~2.5% of your call volume, and workflow automation cuts ~45% of admin time. Real results vary.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section soft" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-h">You run jobs. I build the system.</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><h3>15-minute call</h3><p>We walk through how calls, quotes and jobs move through your shop today, and where they slip.</p></li>
+      <li><span class="num">2</span><h3>I map your pack</h3><p>You get a simple plan: which pieces, in what order, and what each one says to your customers.</p></li>
+      <li><span class="num">3</span><h3>Build &amp; test</h3><p>I set everything up in your voice, test it with you, and connect it to the tools you already use.</p></li>
+      <li><span class="num">4</span><h3>Go live + monthly care</h3><p>It runs every day. I watch it, tune it and fix anything that breaks, every month.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section dark" id="pricing" aria-labelledby="pricing-h">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2 id="pricing-h">One clear starting point. Your pack, priced on a call.</h2>
+    <div class="price-card">
+      <div>
+        <h3>Automations for your shop</h3>
+        <p class="price">Starting at <b>$1,000</b> setup <span>+ $99/mo</span></p>
+        <p class="neg">Always negotiable. Want several pieces or the whole Pack? Book a call, tell me what fits your shop, and we'll work out a price together.</p>
+      </div>
+      <ul>
+        <li>Setup, writing and testing done for you</li>
+        <li>Pieces connected so they hand off to each other</li>
+        <li>$99/mo covers maintenance and any fixes</li>
+        <li>6- or 12-month contracts</li>
+        <li>Texting and phone-number costs are paid by you, separately</li>
+      </ul>
+      <a class="btn btn-red" href="#contact">Book a call</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-h">
+  <div class="wrap narrow">
+    <p class="eyebrow">FAQ</p>
+    <h2 id="faq-h">Straight answers</h2>
+    <div class="faq" id="faqList">
+      <h3><button type="button" aria-expanded="false" aria-controls="f1" id="q1">Do I have to take all six?</button></h3>
+      <div id="f1" role="region" aria-labelledby="q1" hidden><p>No. Most shops start with the piece that leaks the most, usually missed calls, and add the rest when they're ready. The Pack just means everything is built to work together from day one.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="f2" id="q2">Will it sound like a robot to my customers?</button></h3>
+      <div id="f2" role="region" aria-labelledby="q2" hidden><p>Everything is written in your voice and reviewed by you before it goes live. Customers can always reach a real person, and you choose what gets handed to you right away.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="f3" id="q3">I'm not in Arizona. Can you still help?</button></h3>
+      <div id="f3" role="region" aria-labelledby="q3" hidden><p>Yes. I work with trades and service businesses anywhere in the US. Setup happens over the phone and screen share, so location doesn't matter.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="f4" id="q4">Do I need to change my phone number or software?</button></h3>
+      <div id="f4" role="region" aria-labelledby="q4" hidden><p>Usually not. Your customers keep calling the same number, and I connect to the calendar, email and job tools you already use wherever possible.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="f5" id="q5">What does the $99 a month cover?</button></h3>
+      <div id="f5" role="region" aria-labelledby="q5" hidden><p>Maintenance and any fixes: keeping everything running, tweaking messages, updating hours or services, and fixing anything that breaks. Texting and phone-number costs are paid separately. Contracts run 6 or 12 months.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="f6" id="q6">How much is the full Pack?</button></h3>
+      <div id="f6" role="region" aria-labelledby="q6" hidden><p>Pricing starts at $1,000 setup + $99/mo, and it's always negotiable. A full Pack depends on how many pieces you want and how your shop works, so I quote it on a short call.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section soft" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">Let's talk</p>
+      <h2 id="contact-h">Ready to stop doing the busywork yourself?</h2>
+      <p>Call or text me for a quick, no-pressure chat. We'll find your biggest leak first and decide together what's worth automating.</p>
+      <p class="direct">Call or text: <a href="tel:+15204740291">520-474-0291</a><br>Email: <a href="mailto:QuintenWalters22@outlook.com">QuintenWalters22@outlook.com</a><br><span class="muted">Working with trades businesses nationwide</span></p>
+    </div>
+    <form class="form" id="form" novalidate aria-label="Request a call (demo form)">
+      <label for="fn">Your name<input id="fn" name="name" autocomplete="name" required aria-describedby="fn-e"><span class="err" id="fn-e"></span></label>
+      <label for="fb">Business name<input id="fb" name="business" autocomplete="organization" required aria-describedby="fb-e"><span class="err" id="fb-e"></span></label>
+      <label for="fp">Phone<input id="fp" name="phone" type="tel" autocomplete="tel" required aria-describedby="fp-e" placeholder="555-555-0100"><span class="err" id="fp-e"></span></label>
+      <label for="fe"><span>Email <span class="opt">(optional)</span></span><input id="fe" name="email" type="email" autocomplete="email" aria-describedby="fe-e"><span class="err" id="fe-e"></span></label>
+      <label for="ft">Trade<select id="ft" name="trade"><option>Plumbing</option><option>HVAC</option><option>Roofing</option><option>Electrical</option><option>Landscaping</option><option>Cleaning</option><option>Pest control</option><option>Other</option></select></label>
+      <label for="fl"><span>Biggest headache <span class="opt">(optional)</span></span><input id="fl" name="leak" placeholder="e.g. missed calls, chasing quotes"></label>
+      <input type="hidden" id="fPack" name="pack">
+      <button class="btn btn-red" type="submit">Request my call</button>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      <p class="form-note">Demo form: nothing is sent or stored. To reach me for real, call, text or email.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 Quinten Walters · Automations for trades nationwide</span>
+    <span>Demo page. All businesses, messages and figures shown are examples.</span>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
