@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dental Recall &amp; Booking Texts — Interactive Demo (Finch &amp; Agave Dental Studio, example)</title>
+<meta name="description" content="Interactive demo: recall reminder texts that fill open hygiene chairs, two-way booking by text, appointment confirmations, and urgent-pain triage for a dental office.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f4c5c'/%3E%3Cpath d='M10 8c-3 0-4 3-3.4 6.2.5 2.6 1 4.4 1.4 7.6.2 1.6 1.8 1.8 2.1.2l.8-4c.2-1 1.9-1 2.2 0l.8 4c.3 1.6 1.9 1.4 2.1-.2.4-3.2.9-5 1.4-7.6C18 11 17 8 14 8c-1.4 0-1.6.8-2 .8S11.4 8 10 8z' fill='%23fff'/%3E%3Ccircle cx='23' cy='10' r='3.2' fill='%23f2a65a'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the live demo</a>
+<p class="demo-banner">Interactive demo. <b>Finch &amp; Agave Dental Studio</b> is a fictional example dental office. Every patient, appointment, message, price and number on this page is example content.</p>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="logo" href="#top" aria-label="Finch &amp; Agave Dental Studio (example) demo home">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30"><path d="M9 7c-3.2 0-4.3 3.2-3.6 6.6.5 2.7 1.1 4.7 1.5 8.1.2 1.7 1.9 1.9 2.2.2l.8-4.3c.2-1.1 2-1.1 2.2 0l.8 4.3c.3 1.7 2 .5 2.2-.2.4-3.4 1-5.4 1.5-8.1C17.3 10.2 16.2 7 13 7c-1.5 0-1.7.9-2 .9S10.5 7 9 7z" fill="#fff"/><path d="M24.5 6.5c-3 .6-4.6 3.2-4 6.3 2.9-.5 4.6-3.1 4-6.3z" fill="#f2a65a"/></svg></span>
+      <span><b>Finch &amp; Agave</b><small>Dental Studio · example · Tucson, AZ</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" id="menuBtn"><span class="sr">Menu</span><i aria-hidden="true"></i></button>
+    <nav id="nav" aria-label="Page sections">
+      <a href="#demo">Live demo</a>
+      <a href="#how">How it works</a>
+      <a href="#recall">Recall list</a>
+      <a href="#calc">Open-chair math</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#contact">Get this</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Recall &amp; booking texts for dental offices · example demo</p>
+      <h1>Fill the hygiene chairs<br><span>with texts patients actually answer.</span></h1>
+      <p class="lede">Patients who are overdue for a cleaning rarely call back. This automation texts them a friendly reminder with open times, lets them book by replying “2”, confirms the visit, and sends reminders before it. Urgent pain gets flagged to your team right away, and anyone who texts STOP is opted out.</p>
+      <div class="hero-btns">
+        <a class="btn btn-a" href="#demo">Try the patient texts</a>
+        <a class="btn btn-ghost" href="#calc">What open chairs cost</a>
+      </div>
+      <ul class="hero-stats" aria-label="Demo highlights">
+        <li><b>Reply 1, 2 or 3</b><span>to pick a time</span></li>
+        <li><b>2-way</b><span>book, move or cancel by text</span></li>
+        <li><b>STOP</b><span>opt-out honored anytime</span></li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="phone">
+        <div class="phone-top"><span>9:41</span><i></i></div>
+        <p class="ph-from">Finch &amp; Agave Dental · example</p>
+        <p class="bub in">Hi Dana, it's been about 8 months since your last cleaning. We have a few openings next week:<br>1) Tue 9:00 AM<br>2) Wed 1:30 PM<br>3) Thu 10:00 AM<br>Reply 1, 2 or 3 to book.</p>
+        <p class="bub out">2</p>
+        <p class="bub in">You're booked for Wed, Jan 6 at 1:30 PM with Jamie, RDH. Reply C to confirm.</p>
+      </div>
+      <div class="float-card">
+        <p class="fc-k">Hygiene chair · Wed</p>
+        <p class="fc-v"><span class="pill open">Open</span> <span class="arrow">→</span> <span class="pill book">Booked</span></p>
+        <p class="fc-s">Dana W. · recall · example</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="demo-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Live demo</p>
+      <h2>Be the patient. Reply like you would on your phone.</h2>
+      <p>Pick a patient to see the text they'd get, then reply with the buttons or type your own (try “Wednesday afternoon”, “can we move it?” or “my tooth hurts”). The office schedule and the front-desk card update as the conversation goes. Everything runs in your browser.</p>
+    </div>
+
+    <div class="controls">
+      <div class="paths" role="group" aria-label="Choose an example patient">
+        <span class="paths-l">Example patients:</span>
+        <button class="path" type="button" data-p="dana" aria-pressed="false">🪥 Dana · 8 months overdue</button>
+        <button class="path" type="button" data-p="marcus" aria-pressed="false">✨ Marcus · new patient</button>
+        <button class="path" type="button" data-p="priya" aria-pressed="false">📅 Priya · confirm &amp; reschedule</button>
+        <button class="path" type="button" data-p="leo" aria-pressed="false">😣 Leo · tooth pain</button>
+        <button class="path" type="button" data-p="sam" aria-pressed="false">✋ Sam · texts STOP</button>
+      </div>
+      <div class="toggles">
+        <button class="btn btn-sm btn-o" type="button" id="autoBtn">▶ Auto-play this patient</button>
+        <label class="switch"><input type="checkbox" id="fast"> <span>Fast mode</span></label>
+        <button class="btn btn-sm" type="button" id="reset">↺ Reset</button>
+      </div>
+    </div>
+
+    <ol class="steps" id="steps" aria-label="Recall and booking progress">
+      <li data-s="0"><span>1</span>Reminder sent</li>
+      <li data-s="1"><span>2</span>Patient replies</li>
+      <li data-s="2"><span>3</span>Time picked</li>
+      <li data-s="3"><span>4</span>Booked &amp; confirmed</li>
+      <li data-s="4"><span>5</span>Reminders set</li>
+    </ol>
+
+    <div class="demo-grid">
+      <div class="chat" role="region" aria-label="Patient text conversation (example)">
+        <div class="chat-top">
+          <span class="chat-av" id="chatAv" aria-hidden="true">D</span>
+          <div><b id="chatName">Dana W.</b><small id="chatSub">Patient phone · example</small></div>
+          <span class="chat-clock">Texts</span>
+        </div>
+        <ol class="msgs" id="msgs" role="log" aria-live="polite" aria-relevant="additions" aria-label="Text messages"></ol>
+        <div class="quick" id="quick" role="group" aria-label="Suggested replies"></div>
+        <form class="composer" id="composer" autocomplete="off">
+          <label for="msgIn" class="sr">Type the patient's reply</label>
+          <input id="msgIn" type="text" placeholder="Reply as the patient… (or STOP)" maxlength="160">
+          <button type="submit" class="send" aria-label="Send reply">➤</button>
+        </form>
+        <p class="chat-foot">Example texts shown in your browser only. Nothing is sent anywhere.</p>
+      </div>
+
+      <div class="side">
+        <section class="sched" aria-labelledby="sTitle">
+          <div class="card-head">
+            <h3 id="sTitle">Hygiene schedule · next week</h3>
+            <span class="tag">example</span>
+          </div>
+          <div class="sched-grid" id="schedGrid"></div>
+          <p class="sched-legend"><span><i class="lg lg-open"></i>Open</span><span><i class="lg lg-held"></i>Held</span><span><i class="lg lg-book"></i>Booked</span><span><i class="lg lg-busy"></i>Taken</span><span><i class="lg lg-moved"></i>Freed up</span></p>
+          <p class="sched-sum" id="schedSum" aria-live="polite">Open hygiene slots next week: 8</p>
+        </section>
+
+        <section class="lead" aria-labelledby="lTitle">
+          <div class="card-head">
+            <h3 id="lTitle">Front-desk card</h3>
+            <span class="score s-none" id="lStatus">No patient yet</span>
+          </div>
+          <dl class="l-rows">
+            <div><dt>Patient</dt><dd id="lName">—</dd></div>
+            <div><dt>Visit</dt><dd id="lVisit">—</dd></div>
+            <div><dt>Appointment</dt><dd id="lAppt">—</dd></div>
+            <div><dt>Reminders</dt><dd id="lRem">—</dd></div>
+            <div><dt>Next step</dt><dd id="lNext">—</dd></div>
+          </dl>
+          <div class="owner-sms" id="alertBox">
+            <p class="os-h"><span aria-hidden="true">🔔</span> Alert to the front desk <small>(example)</small></p>
+            <p class="os-b" id="lAlert" aria-live="polite">Nothing needs a person right now.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="how">
+  <div class="wrap">
+    <div class="sec-head light">
+      <p class="eyebrow">How it works</p>
+      <h2>From “overdue” to “confirmed” without a phone call.</h2>
+    </div>
+    <ol class="how-grid">
+      <li><span class="n">01</span><h3>Find who's due</h3><p>Each week the automation looks at your patient list for people past their 6-month cleaning and anyone who cancelled without rebooking.</p></li>
+      <li><span class="n">02</span><h3>Send a friendly nudge</h3><p>Each patient gets a short text in your office's name with three real open times from your schedule. Texts go out during daytime hours only.</p></li>
+      <li><span class="n">03</span><h3>Book by reply</h3><p>They reply 1, 2 or 3, or type something like “Wednesday afternoon”. The slot is held, then booked, and a confirmation text goes out. “Can we move it?” and “cancel” are handled too.</p></li>
+      <li><span class="n">04</span><h3>Remind, and flag what matters</h3><p>Reminders go out 2 days and 2 hours before the visit. Pain, swelling, or “call me” goes straight to your front desk, and STOP opts the patient out.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="recall" class="recall-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Recall list</p>
+      <h2>Watch a weekly recall run fill the gaps.</h2>
+      <p>An example list of patients due for a cleaning. Start the run to send reminders one by one and see example replies come back. Each row shows whether that example patient booked, asked for a follow-up, didn't reply, or opted out.</p>
+    </div>
+    <div class="recall-bar">
+      <button class="btn btn-a" type="button" id="runBtn">▶ Start weekly recall run</button>
+      <button class="btn btn-sm" type="button" id="runReset">↺ Reset list</button>
+      <p class="run-sum" id="runSum" aria-live="polite">8 example patients due · 0 contacted</p>
+    </div>
+    <div class="table-wrap">
+      <table class="recall" id="recallTable">
+        <caption class="sr">Example recall list</caption>
+        <thead><tr><th scope="col">Patient (example)</th><th scope="col">Last cleaning</th><th scope="col">Status</th><th scope="col">Result</th></tr></thead>
+        <tbody id="recallBody"></tbody>
+      </table>
+    </div>
+    <p class="fineprint">Example patients and replies, made up for this demo. Not real people or results.</p>
+  </div>
+</section>
+
+<section id="calc" class="calc-sec">
+  <div class="wrap calc">
+    <div class="calc-copy">
+      <p class="eyebrow">Open-chair math</p>
+      <h2>What are overdue cleanings worth to your office?</h2>
+      <p>Move the sliders to match your practice. Every number here is an example assumption you can change, not a measured result.</p>
+    </div>
+    <form class="calc-form" id="calcForm" onsubmit="return false">
+      <div class="rng"><label for="cDue">Patients due or overdue for a cleaning each month <output id="oDue" for="cDue">120</output></label><input type="range" id="cDue" min="20" max="400" step="10" value="120"></div>
+      <div class="rng"><label for="cUn">Share who don't book after the usual reminder <output id="oUn" for="cUn">40%</output></label><input type="range" id="cUn" min="10" max="80" step="5" value="40"></div>
+      <div class="rng"><label for="cBack">Of those, share who book from a two-way text with open times <output id="oBack" for="cBack">30%</output></label><input type="range" id="cBack" min="5" max="70" step="5" value="30"></div>
+      <div class="rng"><label for="cVal">Average cleaning visit value <output id="oVal" for="cVal">$180</output></label><input type="range" id="cVal" min="80" max="500" step="10" value="180"></div>
+    </form>
+    <div class="calc-out" aria-live="polite">
+      <div><span>Unbooked recall patients / mo</span><b id="rUn">48</b></div>
+      <div><span>Cleanings booked back / mo</span><b id="rBack">14</b></div>
+      <div class="hl"><span>Example visit value recovered / mo</span><b id="rRev">$2,592</b></div>
+      <div><span>Visits to cover the $99/mo</span><b id="rBe">1 visit</b></div>
+      <p id="rSum" class="calc-sum"></p>
+    </div>
+    <p class="calc-note">Compared against “starting at $1,000 setup + $99/mo, always negotiable.” The $99/mo covers maintenance and fixes. Texting and phone-number costs are paid separately by your office and aren't included here.</p>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap faq-in">
+    <div class="sec-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions dental offices ask</h2>
+    </div>
+    <div class="acc" id="acc">
+      <h3><button type="button" aria-expanded="false" aria-controls="f1" id="q1">Does it work with our practice software?<span aria-hidden="true" class="pm"></span></button></h3>
+      <div class="panel" id="f1" role="region" aria-labelledby="q1" hidden><p>Usually, yes. During setup we look at how your office keeps its patient list and schedule, and connect to that or work from a regular export. If a direct connection isn't possible, a simple weekly list still works.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="f2" id="q2">What about patient privacy?<span aria-hidden="true" class="pm"></span></button></h3>
+      <div class="panel" id="f2" role="region" aria-labelledby="q2" hidden><p>Texts stay short: first name, that a cleaning is due, and open times. No treatment details, diagnoses or insurance numbers go in a text. Your office decides exactly what each message says, and patients can opt out anytime.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="f3" id="q3">What happens if a patient has pain or an emergency?<span aria-hidden="true" class="pm"></span></button></h3>
+      <div class="panel" id="f3" role="region" aria-labelledby="q3" hidden><p>The automation doesn't give medical advice. If a reply mentions pain, swelling, a broken tooth or anything urgent, it tells the patient the office will reach out, flags it to your front desk right away, and shares emergency guidance only in the wording your office approves.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="f4" id="q4">Will patients get too many texts?<span aria-hidden="true" class="pm"></span></button></h3>
+      <div class="panel" id="f4" role="region" aria-labelledby="q4" hidden><p>You set the pace. A typical setup is one recall reminder, one gentle follow-up a week later if there's no reply, then it stops. Reminders before a visit are limited to two. Anyone who texts STOP is removed from all texts.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="f5" id="q5">Do you only work with offices in Tucson?<span aria-hidden="true" class="pm"></span></button></h3>
+      <div class="panel" id="f5" role="region" aria-labelledby="q5" hidden><p>No. I'm based in Tucson, Arizona, and I work with dental offices and other service businesses across the country. Setup, changes and support all happen remotely.</p></div>
+      <h3><button type="button" aria-expanded="false" aria-controls="f6" id="q6">What does it cost?<span aria-hidden="true" class="pm"></span></button></h3>
+      <div class="panel" id="f6" role="region" aria-labelledby="q6" hidden><p>Automations start at $1,000 setup + $99/mo, always negotiable. The monthly fee covers maintenance and fixes, and contracts run 6 or 12 months. Texting and phone-number costs are paid separately by your office.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">Let's talk</p>
+      <h2 id="contact-h">Want fewer empty chairs on your hygiene schedule?</h2>
+      <p>Call or text me for a quick, no-pressure chat. We'll look at how your recall list works today and whether text booking is worth it for your office.</p>
+      <p class="direct">Call or text: <a href="tel:+15204740291">520-474-0291</a><br>Email: <a href="mailto:QuintenWalters22@outlook.com">QuintenWalters22@outlook.com</a><br><span class="muted">Working with service businesses nationwide</span></p>
+    </div>
+    <form class="form" id="form" novalidate aria-label="Request a call (demo form)">
+      <label for="fn">Your name<input id="fn" name="name" autocomplete="name" required aria-describedby="fn-e"><span class="err" id="fn-e"></span></label>
+      <label for="fb">Practice or business name<input id="fb" name="business" autocomplete="organization" required aria-describedby="fb-e"><span class="err" id="fb-e"></span></label>
+      <label for="fp">Phone<input id="fp" name="phone" type="tel" autocomplete="tel" required aria-describedby="fp-e" placeholder="555-555-0100"><span class="err" id="fp-e"></span></label>
+      <label for="fe"><span>Email <span class="opt">(optional)</span></span><input id="fe" name="email" type="email" autocomplete="email" aria-describedby="fe-e"><span class="err" id="fe-e"></span></label>
+      <label for="ft">Business type<select id="ft" name="trade"><option>Dental office</option><option>Medical or chiropractic</option><option>Salon or barbershop</option><option>Plumbing</option><option>HVAC</option><option>Other service business</option></select></label>
+      <label for="fl"><span>Biggest headache <span class="opt">(optional)</span></span><input id="fl" name="leak" placeholder="e.g. overdue cleanings, no-shows, missed calls"></label>
+      <button class="btn btn-a" type="submit">Request my call</button>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      <p class="form-note">Demo form: nothing is sent or stored. To reach me for real, call, text or email.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 Quinten Walters · Automations for service businesses nationwide</span>
+    <span>Demo page. All businesses, patients, messages and figures shown are examples.</span>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
