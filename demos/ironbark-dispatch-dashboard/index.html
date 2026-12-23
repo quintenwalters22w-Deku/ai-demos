@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ironbark Mechanical & Electric — Field Ops & Revenue Command Center (Example Demo)</title>
+  <meta name="description" content="Interactive example business dashboard for a fictional HVAC, plumbing, and electrical service company. Live dispatch filters, crew utilization, cash-flow tracking, and margin simulator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23d97706%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22800%22 font-size=%2215%22 fill=%22%230f172a%22>IM</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Example Demo Notice Banner -->
+  <div class="demo-banner" role="region" aria-label="Example demonstration notice">
+    <div class="demo-banner-inner">
+      <span class="demo-pill">EXAMPLE DEMO</span>
+      <p>
+        <strong>Ironbark Mechanical & Electric</strong> is a fictional business. All jobs, technicians, invoices, and financial metrics below are example data for demonstration.
+      </p>
+      <a href="#custom-cta" class="demo-banner-link">Want this for your business? &rarr;</a>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">IM</div>
+        <div class="brand-text">
+          <span class="brand-name">Ironbark Mechanical</span>
+          <span class="brand-sub">Field Ops Command &middot; Example</span>
+        </div>
+        <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <nav class="side-nav" aria-label="Main views">
+        <button class="nav-item active" data-view="overview" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Dispatch & Overview</span>
+        </button>
+        <button class="nav-item" data-view="crew">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Crew & Trucks</span>
+          <span class="nav-badge" id="navCrewCount">6</span>
+        </button>
+        <button class="nav-item" data-view="cashflow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Invoices & Cash Flow</span>
+          <span class="nav-badge warn" id="navOverdueCount">2</span>
+        </button>
+        <button class="nav-item" data-view="simulator">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Margin Simulator</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">
+          <span class="status-dot live"></span>
+          <span>Live Dispatch Pulse</span>
+        </div>
+        <div class="pulse-row">
+          <span>Active Trucks</span>
+          <strong class="mono" id="pulseTrucks">5 / 6</strong>
+        </div>
+        <div class="pulse-row">
+          <span>Emergency Queue</span>
+          <strong class="mono text-red" id="pulseEmergency">2</strong>
+        </div>
+        <div class="pulse-row">
+          <span>Avg Response</span>
+          <strong class="mono">38 min</strong>
+        </div>
+        <p class="sidebar-note">Example telemetry &middot; simulated locally in browser.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="https://whop.com/quinten-walters" target="_blank" rel="noopener noreferrer" class="btn-sidebar-cta">
+          Order a Custom Dashboard
+        </a>
+        <p class="sidebar-price">Starting at $1,000 setup + $99/mo, always negotiable.</p>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="viewTitle">Dispatch & Revenue Overview</h1>
+            <p class="page-subtitle" id="viewSubtitle">Real-time example view of jobs, truck capacity, and collected revenue</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="period-switch" role="group" aria-label="Reporting timeframe">
+            <button class="period-btn active" data-period="today">Today</button>
+            <button class="period-btn" data-period="week">This Week</button>
+            <button class="period-btn" data-period="month">This Month</button>
+          </div>
+          <button class="btn btn-primary" id="newJobBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>New Job</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Global Filter Strip -->
+      <section class="filter-strip" aria-label="Trade and search filters">
+        <div class="trade-pills" role="group" aria-label="Filter by trade">
+          <button class="pill active" data-trade="All">All Trades</button>
+          <button class="pill" data-trade="HVAC">HVAC</button>
+          <button class="pill" data-trade="Plumbing">Plumbing</button>
+          <button class="pill" data-trade="Electrical">Electrical</button>
+        </div>
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="globalSearch" placeholder="Search job #, customer, zone, or tech..." aria-label="Search dispatch jobs" />
+        </div>
+      </section>
+
+      <!-- Main Content Views -->
+      <main class="main-content">
+        <!-- VIEW 1: OVERVIEW & DISPATCH -->
+        <section class="view active" id="view-overview" aria-label="Dispatch and Overview">
+          <!-- KPI Row -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Booked Revenue (Example)</span>
+                <span class="trend up" id="kpiRevTrend">+14.2%</span>
+              </div>
+              <div class="kpi-value mono" id="kpiRevenue">$14,820</div>
+              <div class="kpi-foot" id="kpiRevenueFoot">Avg ticket $1,235 &middot; 12 jobs</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Active & Completed Jobs</span>
+                <span class="trend neutral" id="kpiJobsBadge">2 Emergency</span>
+              </div>
+              <div class="kpi-value mono" id="kpiJobs">12</div>
+              <div class="kpi-foot" id="kpiJobsFoot">4 completed &middot; 4 in progress &middot; 4 queued</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Crew Utilization</span>
+                <span class="trend up" id="kpiUtilTrend">Optimal</span>
+              </div>
+              <div class="kpi-value mono" id="kpiUtil">84%</div>
+              <div class="progress-track"><div class="progress-fill" id="kpiUtilBar" style="width: 84%"></div></div>
+              <div class="kpi-foot" id="kpiUtilFoot">40.5 of 48.0 truck hours booked</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Cash Collected</span>
+                <span class="trend warn" id="kpiCashBadge">2 Overdue</span>
+              </div>
+              <div class="kpi-value mono" id="kpiCash">$9,640</div>
+              <div class="kpi-foot" id="kpiCashFoot">65% collected &middot; $5,180 open AR</div>
+            </article>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Revenue & Collections</h2>
+                  <p class="panel-sub">Example figures &middot; hover bars for breakdown</p>
+                </div>
+                <div class="mini-tabs" role="group" aria-label="Chart mode">
+                  <button class="mini-tab active" data-chart-mode="cashflow">Booked vs. Paid</button>
+                  <button class="mini-tab" data-chart-mode="trade">By Trade</button>
+                </div>
+              </div>
+              <div class="chart-wrap" id="revenueChartWrap">
+                <svg id="revenueChart" class="svg-chart" viewBox="0 0 640 230" role="img" aria-label="Revenue and collections bar chart"></svg>
+                <div class="chart-tooltip" id="chartTooltip" hidden></div>
+              </div>
+              <div class="chart-legend" id="revenueLegend"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Job Pipeline Funnel</h2>
+                  <p class="panel-sub">Click any stage to filter the dispatch board</p>
+                </div>
+                <button class="text-btn" id="clearStageFilter" hidden>Reset filter</button>
+              </div>
+              <div class="funnel-list" id="funnelList"></div>
+            </article>
+          </div>
+
+          <!-- Live Dispatch Board -->
+          <article class="panel">
+            <div class="panel-head wrap-head">
+              <div>
+                <h2 class="panel-title">Live Dispatch Board</h2>
+                <p class="panel-sub" id="boardSummary">Showing all example jobs &middot; reassign technicians or advance job status live</p>
+              </div>
+              <div class="status-pills" role="group" aria-label="Filter by status">
+                <button class="status-pill active" data-status="All">All</button>
+                <button class="status-pill" data-status="Emergency">Emergency</button>
+                <button class="status-pill" data-status="In Progress">In Progress</button>
+                <button class="status-pill" data-status="Scheduled">Scheduled</button>
+                <button class="status-pill" data-status="Quoted">Quoted</button>
+                <button class="status-pill" data-status="Completed">Completed</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Job & Priority</th>
+                    <th>Customer & Zone</th>
+                    <th>Trade & Scope</th>
+                    <th>Assigned Tech</th>
+                    <th>Status</th>
+                    <th class="num">Value</th>
+                    <th class="num">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="dispatchTableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="boardEmpty" hidden>
+              <p>No example jobs match your current filters.</p>
+              <button class="btn btn-secondary" id="resetAllFiltersBtn">Reset all filters</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 2: CREW & TRUCKS -->
+        <section class="view" id="view-crew" aria-label="Crew and Trucks">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Active Fleet & Technician Capacity</h2>
+                <p class="panel-sub">Example crew roster &middot; toggle availability or inspect assigned jobs</p>
+              </div>
+            </div>
+            <div class="crew-grid" id="crewGrid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: INVOICES & CASH FLOW -->
+        <section class="view" id="view-cashflow" aria-label="Invoices and Cash Flow">
+          <div class="kpi-grid cols-3">
+            <article class="kpi-card">
+              <div class="kpi-head"><span class="kpi-label">Collected (Example)</span><span class="trend up">Settled</span></div>
+              <div class="kpi-value mono" id="arCollected">$0</div>
+              <div class="kpi-foot">Paid by card, ACH, or check</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-head"><span class="kpi-label">Open / Pending</span><span class="trend neutral">Net 15</span></div>
+              <div class="kpi-value mono" id="arPending">$0</div>
+              <div class="kpi-foot">Awaiting job sign-off or payment</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-head"><span class="kpi-label">Overdue Invoices</span><span class="trend warn">Needs Follow-Up</span></div>
+              <div class="kpi-value mono text-red" id="arOverdue">$0</div>
+              <div class="kpi-foot">Click reminder to simulate follow-up</div>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Example Invoices & Payment Status</h2>
+                <p class="panel-sub">Mark invoices paid or send an example payment reminder to watch cash flow update live</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Invoice #</th>
+                    <th>Customer</th>
+                    <th>Trade & Service</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th class="num">Amount</th>
+                    <th class="num">Quick Action</th>
+                  </tr>
+                </thead>
+                <tbody id="invoiceTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 4: MARGIN SIMULATOR -->
+        <section class="view" id="view-simulator" aria-label="Profit and Margin Simulator">
+          <div class="sim-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Owner Capacity & Margin Simulator</h2>
+                  <p class="panel-sub">Adjust fleet size, daily jobs, ticket size, and gross margin to test example targets</p>
+                </div>
+              </div>
+              <div class="slider-stack">
+                <label class="slider-row">
+                  <div class="slider-meta"><span>Active Service Trucks</span><strong class="mono" id="valTrucks">6 trucks</strong></div>
+                  <input type="range" id="simTrucks" min="1" max="20" step="1" value="6" />
+                </label>
+                <label class="slider-row">
+                  <div class="slider-meta"><span>Completed Jobs / Truck / Day</span><strong class="mono" id="valJobsDay">3.0 jobs</strong></div>
+                  <input type="range" id="simJobsDay" min="1" max="6" step="0.5" value="3" />
+                </label>
+                <label class="slider-row">
+                  <div class="slider-meta"><span>Average Ticket Size</span><strong class="mono" id="valTicket">$680</strong></div>
+                  <input type="range" id="simTicket" min="150" max="3500" step="25" value="680" />
+                </label>
+                <label class="slider-row">
+                  <div class="slider-meta"><span>Working Days / Month</span><strong class="mono" id="valDays">22 days</strong></div>
+                  <input type="range" id="simDays" min="15" max="28" step="1" value="22" />
+                </label>
+                <label class="slider-row">
+                  <div class="slider-meta"><span>Gross Margin (After Parts & Field Labor)</span><strong class="mono" id="valMargin">46%</strong></div>
+                  <input type="range" id="simMargin" min="20" max="70" step="1" value="46" />
+                </label>
+              </div>
+            </article>
+
+            <article class="panel sim-results">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Example Projected Run-Rate</h2>
+                  <p class="panel-sub">Illustrative math only &middot; not a guarantee of results</p>
+                </div>
+              </div>
+              <div class="sim-metric-hero">
+                <span>Projected Monthly Revenue</span>
+                <strong class="mono" id="simMonthlyRev">$269,280</strong>
+              </div>
+              <div class="sim-metric-grid">
+                <div class="sim-box">
+                  <span>Monthly Gross Profit</span>
+                  <strong class="mono text-green" id="simMonthlyProfit">$123,869</strong>
+                </div>
+                <div class="sim-box">
+                  <span>Annualized Revenue</span>
+                  <strong class="mono" id="simAnnualRev">$3.23M</strong>
+                </div>
+                <div class="sim-box">
+                  <span>Monthly Completed Jobs</span>
+                  <strong class="mono" id="simMonthlyJobs">396</strong>
+                </div>
+                <div class="sim-box">
+                  <span>Revenue per Truck / Mo</span>
+                  <strong class="mono" id="simPerTruck">$44,880</strong>
+                </div>
+              </div>
+              <p class="sim-disclaimer">
+                Note: Every figure in this simulator is an example calculation based solely on the sliders you select.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Custom Dashboard CTA Footer -->
+        <section class="cta-strip" id="custom-cta" aria-label="Custom dashboard inquiry">
+          <div class="cta-copy">
+            <span class="cta-kicker">CUSTOM BUILT FOR YOUR OPERATIONS</span>
+            <h2>Want a live dashboard wired to your own jobs, crew, and cash flow?</h2>
+            <p>
+              We build custom business dashboards, websites, and workflow automations for trades and service companies nationwide.
+              <strong>Starting at $1,000 setup + $99/mo, always negotiable.</strong>
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a href="https://whop.com/quinten-walters" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+              View Store & Book Setup &rarr;
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Job Detail Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="jobDrawer" aria-label="Job details" hidden>
+    <div class="drawer-head">
+      <div>
+        <span class="mono drawer-id" id="drawerJobId">JOB-4821</span>
+        <h2 id="drawerCustomer">Customer Name</h2>
+      </div>
+      <button class="icon-btn" id="closeDrawerBtn" aria-label="Close job details">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </aside>
+
+  <!-- New Dispatch Job Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">Dispatch New Example Job</h2>
+        <button class="icon-btn" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="newJobForm" class="modal-form">
+        <div class="form-row">
+          <label>
+            <span>Customer Name (Example)</span>
+            <input type="text" name="customer" required placeholder="e.g. Harborview Bakery" />
+          </label>
+          <label>
+            <span>Neighborhood / Zone</span>
+            <input type="text" name="zone" required placeholder="e.g. Northside" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            <span>Trade</span>
+            <select name="trade" required>
+              <option value="HVAC">HVAC</option>
+              <option value="Plumbing">Plumbing</option>
+              <option value="Electrical">Electrical</option>
+            </select>
+          </label>
+          <label>
+            <span>Priority</span>
+            <select name="priority" required>
+              <option value="Standard">Standard</option>
+              <option value="Priority">Priority</option>
+              <option value="Emergency">Emergency</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          <span>Service Scope</span>
+          <input type="text" name="scope" required placeholder="e.g. Rooftop condenser diagnostic & capacitor swap" />
+        </label>
+        <div class="form-row">
+          <label>
+            <span>Assign Technician</span>
+            <select name="techId" id="modalTechSelect" required></select>
+          </label>
+          <label>
+            <span>Estimated Value ($)</span>
+            <input type="number" name="value" min="75" max="25000" step="5" value="650" required />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add to Dispatch Board</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
