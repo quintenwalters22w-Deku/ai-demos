@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book Drop-Off & Contact | Cobalt Bay Auto Repair (Example Demo)</title>
+  <meta name="description" content="Validated example booking and drop-off request form for Cobalt Bay Auto Repair (fictional portfolio demo)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M19.5 8.5a1.5 1.5 0 0 0 0 2.1l1.9 1.9a1.5 1.5 0 0 0 2.1 0l2.2-2.2a6 6 0 0 1-7.8 7.8l-7.2 7.2a2.2 2.2 0 1 1-3.1-3.1l7.2-7.2a6 6 0 0 1 7.8-7.8l-3.1 1.3z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="demo-banner" role="note">
+    <strong>EXAMPLE PORTFOLIO WEBSITE:</strong> Cobalt Bay Auto Repair is a fictional auto shop demo. All reviews, bay times, and prices shown are example content — not a real business.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Cobalt Bay Auto</span>
+          <span class="brand-sub">Repair &amp; Diagnostics · Demo</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+
+      <nav class="site-nav" id="primary-nav" data-site-nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="estimator.html">Repair Estimator</a></li>
+          <li><a href="about.html">About & Reviews</a></li>
+          <li><a href="contact.html" aria-current="page">Book Drop-Off</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-amber btn-sm" href="estimator.html">Instant Estimate</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Schedule &amp; Contact · Demo</span>
+        <h1>Book a Drop-Off or Request a Quote</h1>
+        <p>Pick your preferred drop-off window and tell us what your vehicle is doing. This form runs locally in your browser as a portfolio demo—no real appointment is booked.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container estimator-grid">
+        <form class="form-card" data-booking-form novalidate>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.25rem;flex-wrap:wrap;">
+            <h2 style="margin:0;font-size:1.35rem;">Drop-Off Request Form</h2>
+            <span class="example-tag">Demo Form Only</span>
+          </div>
+
+          <div class="grid-2" style="gap:1rem;">
+            <div class="field">
+              <label for="book-name">Your Name *</label>
+              <input id="book-name" name="name" type="text" placeholder="Alex Rivera" data-required />
+              <div class="field-error">Please enter your name.</div>
+            </div>
+            <div class="field">
+              <label for="book-phone">Mobile Phone (for inspection texts) *</label>
+              <input id="book-phone" name="phone" type="tel" placeholder="(555) 234-5678" data-required />
+              <div class="field-error">Please enter a 10-digit phone number.</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:1rem;">
+            <div class="field">
+              <label for="book-vehicle">Vehicle Year, Make &amp; Model *</label>
+              <input id="book-vehicle" name="vehicle" type="text" placeholder="e.g. 2019 Honda CR-V" data-required />
+              <div class="field-error">Please enter your vehicle year, make, and model.</div>
+            </div>
+            <div class="field">
+              <label for="book-service">Service Needed *</label>
+              <select id="book-service" name="service" data-required>
+                <option value="brakes">Brake Pads &amp; Rotors</option>
+                <option value="diagnostic">Check-Engine Scan &amp; Pinpoint Test</option>
+                <option value="oil">Full Synthetic Oil &amp; 40-Point Check</option>
+                <option value="ac">A/C Performance Test &amp; Recharge</option>
+                <option value="battery">Battery &amp; Charging System Service</option>
+                <option value="suspension">Suspension &amp; Alignment</option>
+                <option value="factory">60k / 90k Factory Maintenance</option>
+                <option value="other">Other / Not Sure</option>
+              </select>
+              <div class="field-error">Please pick a service.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="book-window">Preferred Drop-Off Window</label>
+            <select id="book-window" name="window">
+              <option value="Morning (7:30 AM – 9:30 AM)">Morning (7:30 AM – 9:30 AM)</option>
+              <option value="Midday (10:00 AM – 1:00 PM)">Midday (10:00 AM – 1:00 PM)</option>
+              <option value="Afternoon (1:30 PM – 4:00 PM)">Afternoon (1:30 PM – 4:00 PM)</option>
+              <option value="After-Hours Night Drop Box">After-Hours Night Drop Box</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="book-notes">Symptoms, Warning Lights, or Estimator Notes</label>
+            <textarea id="book-notes" name="notes" rows="4" placeholder="Describe any noises, dashboard lights, or paste your estimator summary..."></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit" style="width:100%;">Submit Example Drop-Off Request</button>
+
+          <div class="confirm-box" data-booking-confirm role="status" aria-live="polite">
+            <strong style="display:block;margin-bottom:0.35rem;">Example Request Received (Demo)</strong>
+            <span data-booking-summary></span>
+          </div>
+        </form>
+
+        <aside class="card" style="gap:1.1rem;">
+          <div>
+            <span class="example-tag">Fictional Shop Details</span>
+            <h2 style="margin:0.65rem 0 0.35rem;font-size:1.3rem;">Cobalt Bay Auto Repair</h2>
+            <p style="margin:0;">418 Commerce Way, Suite B<br />Example City, US (Fictional Address)</p>
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:1rem;">
+            <h3 style="font-size:1rem;margin-bottom:0.4rem;">Shop Hours (Example)</h3>
+            <p style="margin:0;font-size:0.9rem;">
+              Monday – Friday: 7:30 AM – 6:00 PM<br />
+              Saturday: 8:00 AM – 2:00 PM<br />
+              Sunday: Closed (24/7 Key Drop Available)
+            </p>
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:1rem;">
+            <h3 style="font-size:1rem;margin-bottom:0.4rem;">Direct Line (Example)</h3>
+            <p style="margin:0;font-size:0.95rem;font-weight:600;color:var(--cobalt);">(555) 014-2890</p>
+            <p style="margin:0.35rem 0 0;font-size:0.84rem;color:var(--ink-soft);">Missed calls trigger an instant text-back so drivers never wait on hold.</p>
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:1rem;">
+            <h3 style="font-size:1rem;margin-bottom:0.4rem;">After-Hours Key Drop</h3>
+            <p style="margin:0;font-size:0.88rem;">
+              Park in any marked customer spot, fill out a drop envelope beside Bay 1, and drop your keys through the steel chute. We text you as soon as your vehicle is logged in.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Cobalt Bay Auto Repair (Fictional Demo)</h4>
+          <p style="font-size:0.88rem;color:#94a3b8;margin:0 0 0.75rem;">
+            Honest diagnostics, photo-backed inspections, and clear written estimates before a wrench turns. Built as a portfolio example for independent auto shops nationwide.
+          </p>
+          <span class="example-tag">Example Content Only</span>
+        </div>
+        <div>
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services &amp; FAQ</a></li>
+            <li><a href="estimator.html">Repair Estimator</a></li>
+            <li><a href="about.html">About &amp; Example Reviews</a></li>
+            <li><a href="contact.html">Book Drop-Off</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Example Shop Info</h4>
+          <ul>
+            <li>418 Commerce Way, Suite B</li>
+            <li>Example City, US (Fictional)</li>
+            <li>Phone: (555) 014-2890</li>
+            <li>Mon–Fri: 7:30 AM – 6:00 PM</li>
+            <li>Sat: 8:00 AM – 2:00 PM</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Want a Site Like This?</h4>
+          <p style="font-size:0.86rem;color:#94a3b8;margin:0 0 0.75rem;">
+            Custom websites, instant estimators, and booking workflows for service businesses across the US. Starting at $1,000 setup + $99/mo, always negotiable.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Cobalt Bay Auto Repair is a fictional business created for demonstration purposes. This is a demo, not a client result.</span>
+        <span>All prices, bay times, and reviews are illustrative examples.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home | Cobalt Bay Auto Repair (Example Demo)</title>
+  <meta name="description" content="Fictional portfolio demo website for Cobalt Bay Auto Repair — diagnostics, brakes, A/C, and digital vehicle inspections." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M19.5 8.5a1.5 1.5 0 0 0 0 2.1l1.9 1.9a1.5 1.5 0 0 0 2.1 0l2.2-2.2a6 6 0 0 1-7.8 7.8l-7.2 7.2a2.2 2.2 0 1 1-3.1-3.1l7.2-7.2a6 6 0 0 1 7.8-7.8l-3.1 1.3z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="demo-banner" role="note">
+    <strong>EXAMPLE PORTFOLIO WEBSITE:</strong> Cobalt Bay Auto Repair is a fictional auto shop demo. All reviews, bay times, and prices shown are example content — not a real business.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Cobalt Bay Auto</span>
+          <span class="brand-sub">Repair &amp; Diagnostics · Demo</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+
+      <nav class="site-nav" id="primary-nav" data-site-nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="estimator.html">Repair Estimator</a></li>
+          <li><a href="about.html">About & Reviews</a></li>
+          <li><a href="contact.html">Book Drop-Off</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-amber btn-sm" href="estimator.html">Instant Estimate</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Independent Auto Repair · Photo-Backed Inspections</span>
+          <h1>Clear diagnostics. Straight answers before we turn a wrench.</h1>
+          <p class="hero-lead">
+            Cobalt Bay Auto Repair (fictional example shop) pairs factory-grade scan tools with digital photo reports sent right to your phone—so you see exactly what needs attention today and what can wait.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-amber" href="estimator.html">Get Instant Ballpark Estimate</a>
+            <a class="btn btn-outline-light" href="contact.html">Book a Drop-Off</a>
+          </div>
+          <div class="hero-trust" aria-label="Example shop highlights">
+            <div class="trust-item">
+              <strong>3 yr / 36k mi</strong>
+              <span>Example parts &amp; labor warranty</span>
+            </div>
+            <div class="trust-item">
+              <strong>Same-Day</strong>
+              <span>Example inspection reports</span>
+            </div>
+            <div class="trust-item">
+              <strong>All Makes</strong>
+              <span>Domestic, Asian &amp; European</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="bay-card" aria-label="Example shop bay availability">
+          <div class="bay-card-head">
+            <h2>Today's Example Bay Board</h2>
+            <span class="pill-live">Demo Schedule</span>
+          </div>
+          <div class="bay-list">
+            <div class="bay-row">
+              <div>
+                <strong>Bay 1 · Check-Engine &amp; Electrical</strong>
+                <small>OBD-II pinpoint testing &amp; scope diagnostics</small>
+              </div>
+              <span class="bay-badge bay-open">10:30 AM Open</span>
+            </div>
+            <div class="bay-row">
+              <div>
+                <strong>Bay 2 · Brakes, Rotors &amp; Suspension</strong>
+                <small>Pads, calipers, struts &amp; four-wheel alignment</small>
+              </div>
+              <span class="bay-badge bay-open">1:00 PM Open</span>
+            </div>
+            <div class="bay-row">
+              <div>
+                <strong>Bay 3 · Express Oil &amp; Maintenance</strong>
+                <small>Full synthetic oil + 40-point photo check</small>
+              </div>
+              <span class="bay-badge bay-fast">Walk-In Ready</span>
+            </div>
+            <div class="bay-row">
+              <div>
+                <strong>Bay 4 · A/C &amp; Cooling Systems</strong>
+                <small>Leak detection, compressors &amp; radiators</small>
+              </div>
+              <span class="bay-badge bay-open">2:30 PM Open</span>
+            </div>
+          </div>
+          <p class="bay-note">Example availability board shown for demo purposes. Use the estimator or booking form to try the customer flow.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Core Shop Services</h2>
+            <p>Everything from warning lights to factory-scheduled maintenance, with written estimates before any repair begins.</p>
+          </div>
+          <a class="btn btn-outline" href="services.html">View All Services &amp; FAQ →</a>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <h3>Check-Engine Diagnostics</h3>
+            <p>Beyond basic code pulls—we test sensors, wiring, fuel trims, and live data so you fix the root cause once.</p>
+            <div class="card-meta">
+              <span>Example: 1–1.5 hrs</span>
+              <a class="text-link" href="estimator.html?service=diagnostic">Estimate →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>Brakes &amp; Rotors</h3>
+            <p>Quiet OEM-grade pads, machined or new rotors, caliper hardware service, and full brake fluid flushes.</p>
+            <div class="card-meta">
+              <span>Example: 1.5–2.5 hrs</span>
+              <a class="text-link" href="estimator.html?service=brakes">Estimate →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07l14.14-14.14"/></svg>
+            </div>
+            <h3>A/C &amp; Cooling Repair</h3>
+            <p>UV dye leak checks, R-134a and R-1234yf recovery/recharge, compressors, condensers, and radiator service.</p>
+            <div class="card-meta">
+              <span>Example: 1.5–2 hrs</span>
+              <a class="text-link" href="estimator.html?service=ac">Estimate →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 19h12M7 15h10l-1-8H8l-1 8z"/></svg>
+            </div>
+            <h3>Full Synthetic Maintenance</h3>
+            <p>Factory-spec oil, OEM filters, fluid top-offs, tire pressure check, and a 40-point digital safety inspection.</p>
+            <div class="card-meta">
+              <span>Example: 45 min</span>
+              <a class="text-link" href="estimator.html?service=oil">Estimate →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6 4 4 6-8"/></svg>
+            </div>
+            <h3>Suspension &amp; Alignment</h3>
+            <p>Struts, shocks, control arms, ball joints, and precision four-wheel alignments for smooth highway tracking.</p>
+            <div class="card-meta">
+              <span>Example: 3–4 hrs</span>
+              <a class="text-link" href="estimator.html?service=suspension">Estimate →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5m10 2V5M8 13h4m-2-2v4m5-2h2"/></svg>
+            </div>
+            <h3>Battery &amp; Electrical</h3>
+            <p>Load testing, alternator output checks, starter replacements, parasitic draw testing, and AGM battery installs.</p>
+            <div class="card-meta">
+              <span>Example: 1 hr</span>
+              <a class="text-link" href="estimator.html?service=battery">Estimate →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container dvi-wrap">
+        <div>
+          <span class="example-tag">Interactive Example Report</span>
+          <h2 style="margin-top:0.65rem;">See what our techs see—right on your phone.</h2>
+          <p style="color:var(--ink-muted);">
+            Every visit includes a color-coded digital inspection so there is zero guesswork. Filter the sample report on the right to see how items are prioritized into urgent safety fixes, upcoming maintenance, and healthy systems.
+          </p>
+          <ul style="color:var(--ink-muted);padding-left:1.2rem;display:grid;gap:0.45rem;margin-bottom:1.5rem;">
+            <li>Approve or defer each line item with one tap</li>
+            <li>Clear measurements (mm of brake pad, battery CCA, tread depth)</li>
+            <li>No surprise add-ons at pickup</li>
+          </ul>
+          <a class="btn btn-primary" href="estimator.html">Try the Ballpark Estimator</a>
+        </div>
+
+        <div class="dvi-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.85rem;flex-wrap:wrap;">
+            <div>
+              <strong style="display:block;">Sample Report · 2019 Honda CR-V (Example)</strong>
+              <small style="color:var(--ink-soft);">Mileage: 68,420 mi · Fictional inspection data</small>
+            </div>
+          </div>
+
+          <div class="dvi-tabs" role="group" aria-label="Filter inspection items">
+            <button class="chip-btn is-active" type="button" data-dvi-filter="all" aria-pressed="true">All (4)</button>
+            <button class="chip-btn" type="button" data-dvi-filter="red" aria-pressed="false">Needs Service</button>
+            <button class="chip-btn" type="button" data-dvi-filter="amber" aria-pressed="false">Watch Soon</button>
+            <button class="chip-btn" type="button" data-dvi-filter="green" aria-pressed="false">Checked Good</button>
+          </div>
+
+          <div class="dvi-item" data-dvi-status="red">
+            <div>
+              <strong>Front Brake Pads &amp; Rotors</strong>
+              <div style="font-size:0.86rem;color:var(--ink-muted);">Measured 2mm remaining on inner pads; light rotor scoring noted.</div>
+            </div>
+            <span class="status-tag status-red">Needs Service</span>
+          </div>
+
+          <div class="dvi-item" data-dvi-status="amber">
+            <div>
+              <strong>Cabin &amp; Engine Air Filters</strong>
+              <div style="font-size:0.86rem;color:var(--ink-muted);">Moderate dust buildup; recommend replacing within next 5,000 miles.</div>
+            </div>
+            <span class="status-tag status-amber">Watch Soon</span>
+          </div>
+
+          <div class="dvi-item" data-dvi-status="amber">
+            <div>
+              <strong>12V Starting Battery</strong>
+              <div style="font-size:0.86rem;color:var(--ink-muted);">Tested at 430 CCA (rated 550 CCA). Starts fine today; test again before winter.</div>
+            </div>
+            <span class="status-tag status-amber">Watch Soon</span>
+          </div>
+
+          <div class="dvi-item" data-dvi-status="green">
+            <div>
+              <strong>Tires, Coolant &amp; Drive Belt</strong>
+              <div style="font-size:0.86rem;color:var(--ink-muted);">7/32" even tread across all four tires; coolant strength and belt tension in spec.</div>
+            </div>
+            <span class="status-tag status-green">Checked Good</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="example-tag">Example Customer Feedback · Fictional Demo</span>
+            <h2 style="margin-top:0.5rem;">What Drivers Say (Illustrative Examples)</h2>
+          </div>
+          <a class="text-link" href="about.html">Read shop standards &amp; more examples →</a>
+        </div>
+
+        <div class="grid-3">
+          <article class="card review-card">
+            <div class="stars" aria-label="5 out of 5 stars example">★★★★★</div>
+            <p>"They texted me photos of my worn brake pads next to a gauge and quoted the exact price before starting. Zero pressure and ready by 3 PM."</p>
+            <div class="review-author">
+              <strong>Jordan M. (Example Reviewer)</strong>
+              <span>Front Brakes &amp; Fluid Flush · Demo Review</span>
+            </div>
+          </article>
+
+          <article class="card review-card">
+            <div class="stars" aria-label="5 out of 5 stars example">★★★★★</div>
+            <p>"Another shop wanted to swap three parts for my check-engine light. Cobalt Bay traced it to a cracked vacuum hose and saved me hundreds."</p>
+            <div class="review-author">
+              <strong>Elena R. (Example Reviewer)</strong>
+              <span>Engine Diagnostics · Demo Review</span>
+            </div>
+          </article>
+
+          <article class="card review-card">
+            <div class="stars" aria-label="5 out of 5 stars example">★★★★★</div>
+            <p>"Used the after-hours key drop on Sunday night, got my digital report by 9:30 AM Monday, and picked up my truck with ice-cold A/C."</p>
+            <div class="review-author">
+              <strong>Marcus T. (Example Reviewer)</strong>
+              <span>A/C Recharge &amp; Leak Repair · Demo Review</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="cta-strip">
+          <div>
+            <h2>Need a ballpark price before you drop off?</h2>
+            <p>Pick your vehicle class and service in our instant estimator—takes 20 seconds and sends your summary straight to the booking page.</p>
+          </div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a class="btn btn-amber" href="estimator.html">Open Repair Estimator</a>
+            <a class="btn btn-outline-light" href="contact.html">Book Drop-Off</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Cobalt Bay Auto Repair (Fictional Demo)</h4>
+          <p style="font-size:0.88rem;color:#94a3b8;margin:0 0 0.75rem;">
+            Honest diagnostics, photo-backed inspections, and clear written estimates before a wrench turns. Built as a portfolio example for independent auto shops nationwide.
+          </p>
+          <span class="example-tag">Example Content Only</span>
+        </div>
+        <div>
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services &amp; FAQ</a></li>
+            <li><a href="estimator.html">Repair Estimator</a></li>
+            <li><a href="about.html">About &amp; Example Reviews</a></li>
+            <li><a href="contact.html">Book Drop-Off</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Example Shop Info</h4>
+          <ul>
+            <li>418 Commerce Way, Suite B</li>
+            <li>Example City, US (Fictional)</li>
+            <li>Phone: (555) 014-2890</li>
+            <li>Mon–Fri: 7:30 AM – 6:00 PM</li>
+            <li>Sat: 8:00 AM – 2:00 PM</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Want a Site Like This?</h4>
+          <p style="font-size:0.86rem;color:#94a3b8;margin:0 0 0.75rem;">
+            Custom websites, instant estimators, and booking workflows for service businesses across the US. Starting at $1,000 setup + $99/mo, always negotiable.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Cobalt Bay Auto Repair is a fictional business created for demonstration purposes. This is a demo, not a client result.</span>
+        <span>All prices, bay times, and reviews are illustrative examples.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

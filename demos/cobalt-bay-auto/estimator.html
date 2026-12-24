@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Repair Estimator | Cobalt Bay Auto Repair (Example Demo)</title>
+  <meta name="description" content="Interactive client-side ballpark auto repair estimator for Cobalt Bay Auto Repair (fictional example demo)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M19.5 8.5a1.5 1.5 0 0 0 0 2.1l1.9 1.9a1.5 1.5 0 0 0 2.1 0l2.2-2.2a6 6 0 0 1-7.8 7.8l-7.2 7.2a2.2 2.2 0 1 1-3.1-3.1l7.2-7.2a6 6 0 0 1 7.8-7.8l-3.1 1.3z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="demo-banner" role="note">
+    <strong>EXAMPLE PORTFOLIO WEBSITE:</strong> Cobalt Bay Auto Repair is a fictional auto shop demo. All reviews, bay times, and prices shown are example content — not a real business.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Cobalt Bay Auto</span>
+          <span class="brand-sub">Repair &amp; Diagnostics · Demo</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+
+      <nav class="site-nav" id="primary-nav" data-site-nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="estimator.html" aria-current="page">Repair Estimator</a></li>
+          <li><a href="about.html">About & Reviews</a></li>
+          <li><a href="contact.html">Book Drop-Off</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-amber btn-sm" href="estimator.html">Instant Estimate</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Instant Ballpark Tool · Demo</span>
+        <h1>Repair &amp; Maintenance Estimator</h1>
+        <p>Select your vehicle type, service, and any add-ons to see an instant example ballpark range. All figures are illustrative demo numbers—final quotes follow an in-bay inspection.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container estimator-grid">
+        <form class="form-card" data-estimator-form>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.25rem;flex-wrap:wrap;">
+            <h2 style="margin:0;font-size:1.35rem;">Build Your Example Estimate</h2>
+            <span class="example-tag">Example Pricing Only</span>
+          </div>
+
+          <div class="field">
+            <label for="est-vehicle">1. Vehicle Class</label>
+            <select id="est-vehicle" name="vehicle">
+              <option value="sedan">Sedan / Compact Car</option>
+              <option value="suv">SUV / Crossover</option>
+              <option value="truck">Pickup / Light-Duty Truck</option>
+              <option value="euro">European / Luxury Model</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="est-service">2. Primary Service</label>
+            <select id="est-service" name="service">
+              <option value="brakes">Brake Pads &amp; Rotors (Per Axle)</option>
+              <option value="diagnostic">Check-Engine Scan &amp; Pinpoint Test</option>
+              <option value="oil">Full Synthetic Oil &amp; 40-Point Check</option>
+              <option value="ac">A/C Performance Test &amp; Recharge</option>
+              <option value="battery">Battery &amp; Charging System Service</option>
+              <option value="suspension">Front Struts &amp; Four-Wheel Alignment</option>
+              <option value="factory">60k / 90k Factory Maintenance Service</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>3. Optional Add-Ons (Combined Visit Savings)</label>
+            <div class="addon-grid">
+              <label class="check-tile">
+                <input type="checkbox" name="addon" value="filters" />
+                <span>Engine + Cabin Air Filters</span>
+              </label>
+              <label class="check-tile">
+                <input type="checkbox" name="addon" value="fluid" />
+                <span>Brake Fluid Flush</span>
+              </label>
+              <label class="check-tile">
+                <input type="checkbox" name="addon" value="rotate" />
+                <span>Tire Rotation &amp; Balance</span>
+              </label>
+              <label class="check-tile">
+                <input type="checkbox" name="addon" value="wipers" />
+                <span>Wiper Blades &amp; Bulb Check</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <label for="est-urgency">4. Drop-Off Timing</label>
+            <select id="est-urgency" name="urgency">
+              <option value="standard">Standard Scheduled Drop-Off ($0)</option>
+              <option value="sameday">Same-Day Priority Bay (+$45 example)</option>
+              <option value="keydrop">After-Hours Key Drop ($0)</option>
+            </select>
+          </div>
+        </form>
+
+        <aside class="summary-card" aria-live="polite">
+          <span class="eyebrow" style="margin-bottom:0.5rem;">Example Ballpark Range</span>
+          <div class="price-range" data-est-range>$340 – $490</div>
+          <p style="font-size:0.84rem;color:#94a3b8;margin:0;">
+            Includes example parts, labor, and a 40-point digital photo inspection. Tax &amp; shop supplies vary.
+          </p>
+
+          <ul class="summary-lines">
+            <li><span>Primary Service</span><strong data-est-base>$340 – $490 (Sedan / Compact)</strong></li>
+            <li><span>Selected Add-Ons</span><strong data-est-addons>None</strong></li>
+            <li><span>Est. Bay Time</span><strong data-est-time>1.5–2.5 hrs</strong></li>
+            <li><span>Drop-Off Option</span><strong data-est-timing>Standard Drop-Off</strong></li>
+          </ul>
+
+          <a class="btn btn-amber" style="width:100%;" data-est-book href="contact.html">Carry Estimate to Booking Form →</a>
+          <p style="font-size:0.76rem;color:#94a3b8;margin:0.85rem 0 0;">
+            Portfolio demo calculator: runs 100% in your browser with fictional example rates.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Cobalt Bay Auto Repair (Fictional Demo)</h4>
+          <p style="font-size:0.88rem;color:#94a3b8;margin:0 0 0.75rem;">
+            Honest diagnostics, photo-backed inspections, and clear written estimates before a wrench turns. Built as a portfolio example for independent auto shops nationwide.
+          </p>
+          <span class="example-tag">Example Content Only</span>
+        </div>
+        <div>
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services &amp; FAQ</a></li>
+            <li><a href="estimator.html">Repair Estimator</a></li>
+            <li><a href="about.html">About &amp; Example Reviews</a></li>
+            <li><a href="contact.html">Book Drop-Off</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Example Shop Info</h4>
+          <ul>
+            <li>418 Commerce Way, Suite B</li>
+            <li>Example City, US (Fictional)</li>
+            <li>Phone: (555) 014-2890</li>
+            <li>Mon–Fri: 7:30 AM – 6:00 PM</li>
+            <li>Sat: 8:00 AM – 2:00 PM</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Want a Site Like This?</h4>
+          <p style="font-size:0.86rem;color:#94a3b8;margin:0 0 0.75rem;">
+            Custom websites, instant estimators, and booking workflows for service businesses across the US. Starting at $1,000 setup + $99/mo, always negotiable.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Cobalt Bay Auto Repair is a fictional business created for demonstration purposes. This is a demo, not a client result.</span>
+        <span>All prices, bay times, and reviews are illustrative examples.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
