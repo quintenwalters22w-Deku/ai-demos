@@ -99,7 +99,7 @@
   var miniLive = document.getElementById("miniLive");
   var panel = document.getElementById("miniPanel");
 
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&", "<": "<", ">": ">", '"': """ }[c]; }); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { var A = String.fromCharCode(38); return { "&": A + "amp;", "<": A + "lt;", ">": A + "gt;", '"': A + "quot;" }[c]; }); }
 
   function fmtBar(v, money) {
     if (!money) return String(v);
