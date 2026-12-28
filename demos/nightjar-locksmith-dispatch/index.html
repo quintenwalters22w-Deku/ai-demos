@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Locksmith After-Hours Dispatch Texts — Interactive Demo (Nightjar Lock &amp; Key, example)</title>
+<meta name="description" content="Interactive demo: an after-hours text line for locksmiths that answers lockout calls, screens emergencies, checks the service area, sends an example price range, and dispatches the on-call tech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314141c'/%3E%3Ccircle cx='16' cy='13' r='6' fill='none' stroke='%23f2b33d' stroke-width='3'/%3E%3Cpath d='M16 18v8M16 23h4' stroke='%23f2b33d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the live demo</a>
+<p class="demo-banner">Interactive demo. <b>Nightjar Lock &amp; Key</b> is a fictional example locksmith. Every caller, tech, address, price, ETA and number on this page is example content.</p>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="logo" href="#top" aria-label="Nightjar Lock &amp; Key (example) demo home">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="12" r="6" fill="none" stroke="#f2b33d" stroke-width="3"/><path d="M16 18v9M16 23h4.5" stroke="#f2b33d" stroke-width="3" stroke-linecap="round"/><path d="M25 5.5a4 4 0 0 1-4.6 5.4A4.6 4.6 0 0 0 25 5.5z" fill="#8f7bff"/></svg></span>
+      <span><b>Nightjar Lock &amp; Key</b><small>24/7 mobile locksmith · example business</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" id="menuBtn"><span class="sr">Menu</span><i aria-hidden="true"></i></button>
+    <nav id="nav" aria-label="Page sections">
+      <a href="#demo">Live demo</a>
+      <a href="#how">How it works</a>
+      <a href="#calc">Missed-call math</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#contact">Get this</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>After-hours lockout dispatch for locksmiths · example demo</p>
+      <h1>Locked out at 1 AM?<br><span>Someone answers before they call the next locksmith.</span></h1>
+      <p class="lede">When a lockout call goes to voicemail, the caller usually dials the next listing. This automation texts back within seconds, finds out what happened, spots emergencies like a child or pet in a hot car, checks the service area, sends your example price range, and pings the on-call tech with the address and ETA.</p>
+      <div class="hero-btns">
+        <a class="btn btn-a" href="#demo">Run a lockout call</a>
+        <a class="btn btn-ghost" href="#calc">What missed calls cost</a>
+      </div>
+      <ul class="hero-stats" aria-label="Demo highlights">
+        <li><b>~5 sec</b><span>example text-back after a missed call</span></li>
+        <li><b>911 first</b><span>child or pet in a hot car</span></li>
+        <li><b>STOP</b><span>opt-out honored anytime</span></li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="moon"></div>
+      <div class="hero-card">
+        <p class="hc-label">On-call board · example</p>
+        <div class="hc-row"><span class="pin"></span><div><b>Car lockout · keys inside</b><small>Example lot, 4th Ave · silver sedan</small></div><em>ETA 22 min</em></div>
+        <div class="hc-row"><span class="pin p2"></span><div><b>Home lockout · resident</b><small>Example address · standard deadbolt</small></div><em>ETA 30 min</em></div>
+        <div class="hc-row alert"><span class="pin p3"></span><div><b>Hot-car emergency</b><small>Caller told to call 911 · owner paged</small></div><em>Flagged</em></div>
+        <p class="hc-foot">Example dispatch summary sent to the on-call phone</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="demo" aria-labelledby="demoTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Live demo · runs in your browser</p>
+      <h2 id="demoTitle">Pick a missed call and steer the conversation</h2>
+      <p>Choose who called, then tap a quick reply or type your own answer as the customer. Or press auto-play and watch a full path run. Nothing is sent anywhere; it is all simulated.</p>
+    </div>
+
+    <div class="scenarios" role="group" aria-labelledby="scLabel">
+      <p class="sc-label" id="scLabel">Example missed calls</p>
+      <div class="sc-grid" id="scenarios"></div>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-a btn-sm" type="button" id="autoBtn">▶ Auto-play this path</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="resetBtn">↺ Reset</button>
+      <label class="toggle"><input type="checkbox" id="fast"><span>Fast mode</span></label>
+      <p class="clock" aria-hidden="true">Sim clock <b id="simClock">1:12 AM</b></p>
+    </div>
+
+    <ol class="steps" id="steps" aria-label="Dispatch progress">
+      <li data-s="0"><span>1</span>Missed call</li>
+      <li data-s="1"><span>2</span>Text-back</li>
+      <li data-s="2"><span>3</span>Safety &amp; details</li>
+      <li data-s="3"><span>4</span>Price &amp; confirm</li>
+      <li data-s="4"><span>5</span>Tech dispatched</li>
+    </ol>
+
+    <div class="console">
+      <div class="phone-col">
+        <div class="phone">
+          <div class="phone-top"><span id="phoneClock">1:12 AM</span><i></i><span>▮▮▮</span></div>
+          <p class="ph-from"><b>Nightjar Lock &amp; Key</b><small>Example text line · (520) 555-0164</small></p>
+          <div class="msgs" id="msgs" role="log" aria-live="polite" aria-relevant="additions" aria-label="Simulated text conversation"></div>
+          <div class="quick" id="quick" aria-label="Quick replies"></div>
+          <form class="composer" id="composer" autocomplete="off">
+            <label class="sr" for="msgIn">Type a reply as the customer</label>
+            <input id="msgIn" type="text" placeholder="Type a reply, e.g. “yes send someone”" maxlength="160">
+            <button type="submit" class="send" aria-label="Send reply">➤</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="side-col">
+        <div class="card job-card">
+          <div class="card-head"><h3>Live job card <small>example</small></h3><span class="badge" id="jobStatus">Waiting</span></div>
+          <dl class="kv">
+            <div><dt>Caller</dt><dd id="jCaller">—</dd></div>
+            <div><dt>Situation</dt><dd id="jSit">—</dd></div>
+            <div><dt>Safety check</dt><dd id="jSafe">—</dd></div>
+            <div><dt>Location</dt><dd id="jLoc">—</dd></div>
+            <div><dt>Service area</dt><dd id="jArea">—</dd></div>
+            <div><dt>Example price</dt><dd id="jPrice">—</dd></div>
+            <div><dt>On-call tech</dt><dd id="jTech">—</dd></div>
+            <div><dt>ETA</dt><dd id="jEta">—</dd></div>
+          </dl>
+        </div>
+        <div class="card owner-card">
+          <h3>On-call tech's phone <small>example texts</small></h3>
+          <div class="owner-msgs" id="ownerMsgs"><p class="empty">Dispatch summaries appear here.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lower">
+      <div class="card">
+        <h3>Event timeline <small>example</small></h3>
+        <ol class="timeline" id="timeline" role="log" aria-live="polite" aria-label="Event timeline"><li class="empty">Events appear here as the call runs.</li></ol>
+      </div>
+      <div class="card">
+        <h3>Tonight's board <small>example totals</small></h3>
+        <div class="kpis" id="kpis">
+          <div><b id="kMissed">0</b><span>Missed calls</span></div>
+          <div><b id="kTexted">0</b><span>Texted back</span></div>
+          <div><b id="kDisp">0</b><span>Dispatched</span></div>
+          <div><b id="kEmerg">0</b><span>Emergencies flagged</span></div>
+          <div><b id="kScreen">0</b><span>Screened / out of area</span></div>
+          <div><b id="kOpt">0</b><span>Opted out</span></div>
+          <div class="wide"><b id="kRev">$0</b><span>Example booked value (low end of range)</span></div>
+        </div>
+        <ul class="techs" aria-label="Example on-call techs">
+          <li><span class="av">MR</span><div><b>Marisol R.</b><small>Van 1 · central</small></div><em id="t1">Available</em></li>
+          <li><span class="av">DK</span><div><b>Dev K.</b><small>Van 2 · north</small></div><em id="t2">Available</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="how" aria-labelledby="howTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">How it works</p>
+      <h2 id="howTitle">From missed ring to a tech on the way</h2>
+    </div>
+    <ol class="how-grid">
+      <li><span>1</span><h3>A call is missed</h3><p>You're under a car door or asleep. The caller gets a text within seconds instead of voicemail.</p></li>
+      <li><span>2</span><h3>It asks the right questions</h3><p>Car, home or business? Is anyone locked inside? Where are you? Answers can be tapped or typed in plain words.</p></li>
+      <li><span>3</span><h3>It screens and quotes</h3><p>Hot-car emergencies go to 911 first. Out-of-area and suspicious requests are flagged. Everyone else sees your example price range before a tech rolls.</p></li>
+      <li><span>4</span><h3>The on-call tech gets the job</h3><p>Your on-call phone gets a summary with the address, vehicle or lock type, price quoted and ETA, so the tech can head out.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="calc" aria-labelledby="calcTitle">
+  <div class="wrap calc-in">
+    <div>
+      <div class="sec-head left">
+        <p class="kicker">Missed-call math · example</p>
+        <h2 id="calcTitle">What do missed lockout calls cost?</h2>
+        <p>Move the sliders to match your shop. These are example assumptions, not a promise of results.</p>
+      </div>
+      <div class="sliders">
+        <label>Missed lockout calls per week <output id="oCalls">14</output><input type="range" id="cCalls" min="1" max="60" value="14"></label>
+        <label>Share who hire the first shop that answers <output id="oLost">70%</output><input type="range" id="cLost" min="10" max="100" step="5" value="70"></label>
+        <label>Average lockout job <output id="oJob">$135</output><input type="range" id="cJob" min="50" max="400" step="5" value="135"></label>
+        <label>Share a fast text-back could win back <output id="oWin">55%</output><input type="range" id="cWin" min="10" max="90" step="5" value="55"></label>
+      </div>
+    </div>
+    <div class="calc-out" aria-live="polite">
+      <div><span>Example jobs lost per month</span><b id="rLost">—</b></div>
+      <div><span>Example revenue lost per month</span><b id="rRevLost">—</b></div>
+      <div class="hl"><span>Example revenue won back per month</span><b id="rWon">—</b></div>
+      <div><span>Setup pays for itself in about</span><b id="rPay">—</b></div>
+      <p class="fine">Payback compares the $1,000 setup against example monthly revenue won back, before the $99/mo. Texting and phone-number costs are paid separately by the business.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="pricing" aria-labelledby="priceTitle">
+  <div class="wrap">
+    <div class="price-card">
+      <p class="kicker">Pricing</p>
+      <h2 id="priceTitle">Starting at $1,000 setup + $99/mo, always negotiable.</h2>
+      <ul>
+        <li>Built around how your shop answers, quotes and dispatches</li>
+        <li>$99/mo covers maintenance and any additional fixes</li>
+        <li>6-month or 12-month contracts</li>
+        <li>Texting and phone-number costs are paid separately</li>
+      </ul>
+      <a class="btn btn-a" href="#contact">Ask about your shop</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faqTitle">
+  <div class="wrap narrow">
+    <div class="sec-head"><p class="kicker">FAQ</p><h2 id="faqTitle">Questions locksmiths ask</h2></div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section class="section alt" id="contact" aria-labelledby="contactTitle">
+  <div class="wrap contact-in">
+    <div>
+      <p class="kicker">Get this for your shop</p>
+      <h2 id="contactTitle">Stop losing 1 AM lockouts to voicemail.</h2>
+      <p>Call, text or email Quinten to talk through an after-hours dispatch setup for your locksmith business.</p>
+      <ul class="contact-list">
+        <li><a href="tel:+15204740291">📞 520-474-0291</a></li>
+        <li><a href="sms:+15204740291">💬 Text 520-474-0291</a></li>
+        <li><a href="mailto:QuintenWalters22@outlook.com">✉️ QuintenWalters22@outlook.com</a></li>
+      </ul>
+      <p class="fine">Starting at $1,000 setup + $99/mo, always negotiable.</p>
+    </div>
+    <form class="card form" id="demoForm" novalidate>
+      <h3>Request a demo <small>example form</small></h3>
+      <label for="fName">Your name</label>
+      <input id="fName" name="name" type="text" autocomplete="name" aria-describedby="eName">
+      <p class="err" id="eName"></p>
+      <label for="fBiz">Business name</label>
+      <input id="fBiz" name="biz" type="text" autocomplete="organization" aria-describedby="eBiz">
+      <p class="err" id="eBiz"></p>
+      <label for="fPhone">Phone</label>
+      <input id="fPhone" name="phone" type="tel" autocomplete="tel" aria-describedby="ePhone">
+      <p class="err" id="ePhone"></p>
+      <label for="fMsg">What happens when you miss a lockout call? <span>(optional)</span></label>
+      <textarea id="fMsg" name="msg" rows="3"></textarea>
+      <button class="btn btn-a" type="submit">Send request</button>
+      <div class="confirm" id="confirm" role="status" hidden>
+        <b>Thanks, this is a demo form.</b> Nothing was sent. To reach Quinten, call or text 520-474-0291 or email QuintenWalters22@outlook.com.
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p><b>Nightjar Lock &amp; Key</b> is a fictional example business created for this demo. Callers, techs, addresses, prices, ETAs and totals are example content, not real results or reviews.</p>
+    <p>Demo built by Quinten Walters · <a href="tel:+15204740291">520-474-0291</a> · <a href="mailto:QuintenWalters22@outlook.com">QuintenWalters22@outlook.com</a></p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
