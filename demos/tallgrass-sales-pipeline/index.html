@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tallgrass Roofing &amp; Exteriors — Sales Pipeline &amp; Revenue Tracker (Example Demo)</title>
+<meta name="description" content="Interactive example sales pipeline, estimate follow-up, and revenue dashboard for a fictional roofing and exteriors contractor.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23352250'/%3E%3Cpath d='M5 17 16 7l11 10' fill='none' stroke='%23dcf39b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10 23h12' stroke='%23f4a47d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to dashboard</a>
+<div class="demo-banner" role="region" aria-label="Example demonstration notice">
+  <strong>EXAMPLE DEMO</strong>
+  <span>Tallgrass Roofing &amp; Exteriors is a fictional business. Every name, message, job, and number on this page is example data. This is a demo, not a client result.</span>
+</div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#main" aria-label="Tallgrass Roofing &amp; Exteriors, dashboard home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 20 20 7l15 13M10 18v14h20V18M15 32v-9h10v9" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+      <span><strong>Tallgrass</strong><small>Roofing &amp; Exteriors</small></span>
+    </a>
+    <nav aria-label="Dashboard sections" class="nav">
+      <a href="#pipeline">Pipeline</a>
+      <a href="#revenue">Revenue</a>
+      <a href="#sources">Lead sources</a>
+      <a href="#followups">Follow-ups</a>
+      <a href="#simulator">Simulator</a>
+    </nav>
+    <button class="btn primary add-main" id="addLeadBtn" type="button" aria-haspopup="dialog">+ Add lead</button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="pageTitle">
+    <svg class="hero-art" viewBox="0 0 520 320" aria-hidden="true" focusable="false">
+      <circle cx="390" cy="117" r="104" fill="#f3a77f"/>
+      <circle cx="390" cy="117" r="132" fill="none" stroke="#f3a77f" stroke-opacity=".25" stroke-width="2"/>
+      <path d="M174 183 339 49l167 134v34l-25 18-142-116-140 110-25-15z" fill="#dcf39b"/>
+      <path d="m218 183 121-99 123 100v117H218z" fill="#533777"/>
+      <path d="m237 192 102-83 102 83v-1" fill="none" stroke="#8d70b5" stroke-width="3"/>
+      <g fill="#dcf39b" opacity=".92"><path d="M296 153h28v28h-28zm34 0h28v28h-28zm-34 34h28v28h-28zm34 0h28v28h-28z"/></g>
+      <path d="M250 237h41v64h-41z" fill="#f3a77f"/><path d="M391 228h36v40h-36z" fill="#b39ade"/>
+      <path d="M130 281c10-69 24-102 25-102-1 40-5 72-5 102 15-61 29-82 34-86-10 43-15 59-16 86 23-35 37-47 47-51-19 25-27 36-33 51z" fill="#8d70b5"/>
+      <path d="M433 285c5-40 13-64 19-75-5 30-3 53 0 68 9-42 20-61 29-69-10 34-13 55-13 76 16-28 29-41 39-47-15 22-23 35-26 47z" fill="#b39ade"/>
+      <path d="M120 286h400" stroke="#f7efdf" stroke-opacity=".3" stroke-width="2"/>
+    </svg>
+    <div class="hero-copy">
+      <p class="eyebrow">SALES DESK <span>/</span> EXAMPLE SNAPSHOT · DEC 29, 2026</p>
+      <h1 id="pageTitle">From first call<br><em>to signed roof.</em></h1>
+      <p class="hero-sub">Track every estimate, see which lead sources pay off, and turn more roofing and exterior jobs into booked revenue.</p>
+    </div>
+    <div class="hero-badge"><span class="dot" aria-hidden="true"></span><span id="heroCount"></span></div>
+  </section>
+
+  <section class="filters" aria-label="Dashboard filters">
+    <div class="field search-field"><label for="fSearch">Search leads</label><input id="fSearch" type="search" placeholder="Name, city, or lead ID" autocomplete="off"></div>
+    <div class="field"><label for="fRep">Sales rep</label><select id="fRep"></select></div>
+    <div class="field"><label for="fSource">Lead source</label><select id="fSource"></select></div>
+    <div class="field"><label for="fType">Job type</label><select id="fType"></select></div>
+    <div class="field"><label for="fDate">Lead created</label>
+      <select id="fDate">
+        <option value="30">Last 30 days</option>
+        <option value="90">Last 90 days</option>
+        <option value="all" selected>All demo dates</option>
+        <option value="custom">Custom range</option>
+      </select>
+    </div>
+    <button class="btn reset" id="clearFilters" type="button">Clear filters</button>
+    <div class="custom-dates" id="customDates" hidden>
+      <div class="field"><label for="fFrom">From</label><input type="date" id="fFrom" min="2026-07-01" max="2026-12-29" value="2026-10-01"></div>
+      <div class="field"><label for="fTo">To</label><input type="date" id="fTo" min="2026-07-01" max="2026-12-29" value="2026-12-29"></div>
+      <p id="dateError" class="error" role="alert"></p>
+    </div>
+    <div class="filter-status"><span id="filterSummary" aria-live="polite"></span><button type="button" class="text-btn" id="resetDemo">Reset demo data</button></div>
+  </section>
+
+  <section class="kpis" id="kpis" aria-label="Key sales metrics, example data"></section>
+
+  <section id="pipeline" class="panel section" aria-labelledby="pipelineTitle">
+    <div class="section-head">
+      <div><p class="eyebrow">01 / ESTIMATE TO CLOSE</p><h2 id="pipelineTitle">Sales pipeline</h2><p class="sub">Drag a card to another stage, or use its move controls. Select a customer to see details.</p></div>
+      <div class="head-actions">
+        <button class="btn small" id="undoBtn" type="button" disabled>Undo last change</button>
+        <div class="segmented" role="group" aria-label="Pipeline display">
+          <button type="button" data-display="board" aria-pressed="true">Board</button>
+          <button type="button" data-display="list" aria-pressed="false">List</button>
+        </div>
+      </div>
+    </div>
+    <div id="pipelineBody"></div>
+  </section>
+
+  <div class="grid-main section" id="revenue">
+    <section class="panel" aria-labelledby="revenueTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">02 / BOOKED REVENUE</p><h2 id="revenueTitle">Monthly booked vs. goal</h2><p class="sub">Example won jobs, grouped by the month they were signed. Hover over or focus a month for details.</p></div>
+        <div class="legend"><span><i class="legend-booked"></i>Booked</span><span><i class="legend-goal"></i>Goal</span></div>
+      </div>
+      <div class="chart-wrap" id="chartWrap"><div id="revenueChart"></div></div>
+      <p class="note" id="goalNote">Goals are full-company example targets and are not reduced when you filter. December is month to date through Dec 29, 2026.</p>
+      <details class="data-details"><summary>View monthly data table</summary><div class="table-scroll"><table id="monthlyTable"></table></div></details>
+    </section>
+    <section class="panel" aria-labelledby="leaderTitle">
+      <div class="section-head">
+        <div><p class="eyebrow">03 / SALES TEAM</p><h2 id="leaderTitle">Rep leaderboard</h2><p class="sub">Example sales reps. Select a rep to filter.</p></div>
+      </div>
+      <div class="field inline-field"><label for="leaderSort">Rank by</label><select id="leaderSort"><option value="revenue">Booked revenue</option><option value="close">Close rate</option><option value="won">Jobs won</option></select></div>
+      <ol class="leaders" id="leaders"></ol>
+    </section>
+  </div>
+
+  <section id="sources" class="panel section" aria-labelledby="sourcesTitle">
+    <div class="section-head">
+      <div><p class="eyebrow">04 / MARKETING RETURN</p><h2 id="sourcesTitle">Lead-source ROI</h2><p class="sub">Example marketing spend compared with signed revenue. Select a source name to filter.</p></div>
+      <span class="tag">Example figures</span>
+    </div>
+    <div class="source-chart" id="sourceChart" aria-label="Booked revenue by lead source"></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Lead-source ROI table, scrollable"><table id="sourceTable" class="source-table"></table></div>
+    <p class="note">ROI = (booked revenue − marketing spend) ÷ marketing spend. This example compares gross signed revenue with marketing spend; it does not deduct labor, materials, or overhead. Spend is estimated for the selected date range and allocated proportionally by leads when rep, job type, or search filters are active.</p>
+  </section>
+
+  <section id="followups" class="panel section" aria-labelledby="followTitle">
+    <div class="section-head">
+      <div><p class="eyebrow">05 / KEEP ESTIMATES MOVING</p><h2 id="followTitle">Stale-estimate follow-ups</h2><p class="sub">Estimates and follow-ups with no recent contact, oldest first.</p></div>
+      <div class="field inline-field"><label for="staleDays">No contact for</label><select id="staleDays"><option value="3">3+ days</option><option value="5" selected>5+ days</option><option value="7">7+ days</option><option value="10">10+ days</option></select></div>
+    </div>
+    <div class="follow-grid">
+      <div><div id="followQueue" class="follow-queue"></div><button type="button" class="btn small more" id="followMore" hidden>Show all follow-ups</button></div>
+      <div class="preview-panel" id="followPreview" aria-label="Example follow-up text preview"></div>
+    </div>
+  </section>
+
+  <section id="simulator" class="panel section simulator" aria-labelledby="simTitle">
+    <div class="section-head">
+      <div><p class="eyebrow">06 / PLAN AHEAD</p><h2 id="simTitle">What-if revenue simulator</h2><p class="sub">Change the example assumptions to see how close rate and average ticket affect monthly and yearly revenue.</p></div>
+      <span class="tag">Hypothetical scenario</span>
+    </div>
+    <div class="sim-grid">
+      <div class="sim-controls">
+        <div class="range-field"><div><label for="simEstimates">Estimates per month</label><output id="outEstimates" for="simEstimates"></output></div><input type="range" id="simEstimates" min="5" max="150" step="1" value="40"></div>
+        <div class="range-field"><div><label for="simClose">Close rate</label><output id="outClose" for="simClose"></output></div><input type="range" id="simClose" min="0" max="100" step="1" value="50"></div>
+        <div class="range-field"><div><label for="simTicket">Average ticket</label><output id="outTicket" for="simTicket"></output></div><input type="range" id="simTicket" min="1000" max="50000" step="250" value="12000"></div>
+        <div class="sim-buttons"><button class="btn small" type="button" id="simReset">Reset simulator</button><button class="btn small" type="button" id="simUse">Use filtered averages</button></div>
+      </div>
+      <div class="sim-results">
+        <p class="sim-label">Projected monthly revenue · example</p>
+        <div class="sim-value" id="simMonthly" aria-live="polite" aria-atomic="true"></div>
+        <p id="simDelta"></p>
+        <div class="sim-stats">
+          <div><span>Estimated jobs won / month</span><strong id="simJobs"></strong></div>
+          <div><span>Projected yearly revenue</span><strong id="simYear"></strong></div>
+          <div><span>Yearly change vs. baseline</span><strong id="simYearDelta"></strong></div>
+        </div>
+        <div class="compare">
+          <div><span>Baseline</span><div class="compare-track"><i id="simBaseBar"></i></div><strong id="simBase"></strong></div>
+          <div><span>Scenario</span><div class="compare-track"><i id="simNewBar" class="scenario"></i></div><strong id="simNew"></strong></div>
+        </div>
+        <p class="sim-note" id="simNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="custom-cta" aria-labelledby="ctaTitle">
+    <div><p class="eyebrow">BUILT AROUND YOUR BUSINESS</p><h2 id="ctaTitle">Want a sales dashboard like this?</h2><p>Starting at $1,000 setup + $99/mo, always negotiable.</p><small>Texting and phone-number costs are separate.</small></div>
+    <a class="btn lime" href="https://whop.com/quinten-walters">See Quinten's services <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p>© 2026 Quinten Walters · Portfolio demo for service businesses across the United States.</p>
+  <p>Tallgrass Roofing &amp; Exteriors, its customers, and its sales reps are fictional. All data and projections are examples. Changes stay in this browser page and reset when you reload.</p>
+</footer>
+
+<dialog id="drawer" class="drawer" aria-labelledby="drawerTitle"><div id="drawerBody"></div></dialog>
+
+<dialog id="addDialog" class="modal" aria-labelledby="addTitle">
+  <form id="addForm" novalidate>
+    <div class="modal-head"><div><p class="eyebrow">DEMO ONLY</p><h2 id="addTitle">Add an example lead</h2></div><button class="icon-btn" type="button" data-close="addDialog" aria-label="Close add lead form">×</button></div>
+    <p class="sub">Use a made-up customer. Nothing entered here is sent anywhere.</p>
+    <div class="form-grid">
+      <div class="field full"><label for="aName">Customer name (required)</label><input id="aName" name="name" required maxlength="60" aria-describedby="aNameError"><span class="error" id="aNameError"></span></div>
+      <div class="field"><label for="aCity">City (required)</label><input id="aCity" name="city" required maxlength="50" aria-describedby="aCityError"><span class="error" id="aCityError"></span></div>
+      <div class="field"><label for="aValue">Estimated value, USD (required)</label><input id="aValue" name="value" type="number" required min="1" max="1000000" step="1" aria-describedby="aValueError"><span class="error" id="aValueError"></span></div>
+      <div class="field"><label for="aType">Job type</label><select id="aType" name="type"></select></div>
+      <div class="field"><label for="aRep">Sales rep</label><select id="aRep" name="rep"></select></div>
+      <div class="field full"><label for="aSource">Lead source</label><select id="aSource" name="source"></select></div>
+      <div class="field full"><label for="aNotes">Notes (optional)</label><textarea id="aNotes" name="notes" rows="3" maxlength="400"></textarea></div>
+    </div>
+    <div class="modal-actions"><button class="btn" type="button" data-close="addDialog">Cancel</button><button class="btn primary" type="submit">Add example lead</button></div>
+  </form>
+</dialog>
+
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<noscript><p class="wrap">This interactive demo needs JavaScript enabled in your browser.</p></noscript>
+</body>
+</html>
