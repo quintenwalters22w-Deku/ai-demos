@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Referral Automation for Trades & Service Businesses | Quinten Walters</title>
+<meta name="description" content="Automatically invite past customers to refer friends and neighbors, track every referral, and thank the people who send you work. For trades and service businesses nationwide.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-banner" role="note">Portfolio demo page: Tavrennel Home Services is a fictional example business. People, messages, and example figures are not client results.</div>
+
+<header class="header" id="top">
+ <div class="wrap nav-in">
+  <a class="brand" href="#top" aria-label="Quinten Walters, back to top"><span class="logo" aria-hidden="true">QW</span><span>Quinten Walters<small>Customer Referral Automation</small></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>Menu</button>
+  <nav id="menu" aria-label="Main">
+   <a href="#simulator">Try it</a>
+   <a href="#features">Features</a>
+   <a href="#calculator">Calculator</a>
+   <a href="#process">Process</a>
+   <a href="#pricing">Pricing</a>
+   <a href="#faq">FAQ</a>
+   <a class="btn red small" href="#contact">Request a demo</a>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-h">
+ <div class="wrap hero-grid">
+  <div class="hero-copy">
+   <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Referral automation for trades & service businesses</p>
+   <h1 id="hero-h">Your best customers know your <span>next customers.</span></h1>
+   <p class="lead">People are glad to recommend a job well done. Most just need an easy way to do it. I set up a referral system that asks after every completed job, tracks who sent whom, and tells you when a new customer wants a visit.</p>
+   <div class="cta-row">
+    <a class="btn red" href="#contact">Request a demo <span aria-hidden="true">→</span></a>
+    <a class="btn dark-ghost" href="#simulator">See how it works</a>
+   </div>
+   <ul class="points">
+    <li>Written in your voice</li>
+    <li>Every referral traced to its source</li>
+    <li>Built for businesses across the U.S.</li>
+   </ul>
+  </div>
+
+  <section class="sim" id="simulator" aria-labelledby="sim-h">
+   <div class="sim-head">
+    <div class="sim-id"><span class="avatar" aria-hidden="true">T</span><div><h2 id="sim-h">Tavrennel Home Services</h2><p>Fictional example demo · interactive</p></div></div>
+    <button class="text-btn" type="button" id="simReset">Reset</button>
+   </div>
+   <div class="sim-body">
+    <div class="sim-controls">
+     <div><label for="trade">Example trade</label>
+      <select id="trade">
+       <option value="plumbing">Plumbing</option>
+       <option value="hvac">Heating & cooling</option>
+       <option value="electric">Electrical</option>
+       <option value="cleaning">House cleaning</option>
+      </select>
+     </div>
+     <fieldset class="reward"><legend>Example thank-you</legend>
+      <label><input type="radio" name="reward" value="credit" checked> $25 credit</label>
+      <label><input type="radio" name="reward" value="thanks"> Just thanks</label>
+     </fieldset>
+    </div>
+    <ol class="progress" aria-label="Referral journey">
+     <li>Invite</li><li>Share</li><li>New lead</li><li>Thank you</li>
+    </ol>
+    <div class="sim-content" aria-live="polite" aria-atomic="true">
+     <div class="sim-meta"><span id="stageLabel">Step 1 of 4 · Completed job</span><span class="status" id="simStatus">Example</span></div>
+     <h3 id="stageTitle">The job is done. The invitation goes out.</h3>
+     <div class="chat" id="chat"></div>
+     <div class="lead-card" id="leadCard" hidden></div>
+    </div>
+    <div class="choices" id="choices"></div>
+    <div class="sim-actions">
+     <button class="btn red" type="button" id="nextStep">Next step →</button>
+     <button class="btn ghost" type="button" id="playBtn" aria-pressed="false">▶ Play full example</button>
+    </div>
+   </div>
+   <p class="sim-foot">Example simulation only. No messages are sent. Rewards are set by the business owner.</p>
+  </section>
+ </div>
+</section>
+
+<div class="strip"><div class="wrap strip-in">
+ <span>Plumbing</span><span>Heating & cooling</span><span>Electrical</span><span>Roofing</span><span>Landscaping</span><span>Cleaning & more</span>
+</div></div>
+
+<section class="section" id="compare" aria-labelledby="compare-h">
+ <div class="wrap compare">
+  <div>
+   <p class="eyebrow">Word of mouth, with a system</p>
+   <h2 id="compare-h">Stop leaving referrals to chance.</h2>
+   <p class="sub">You're under a sink or between service calls. Remembering to ask for a referral, write down who mentioned your name, and send a thank-you usually lands at the bottom of the list.</p>
+   <div class="toggle" role="group" aria-label="Compare referral processes">
+    <button type="button" data-compare="before" aria-pressed="true">Handling it yourself</button>
+    <button type="button" data-compare="after" aria-pressed="false">With referral automation</button>
+   </div>
+  </div>
+  <div class="compare-card">
+   <div class="card-top"><h3 id="compareTitle">A typical manual referral process</h3><span class="tag">Example</span></div>
+   <ul id="compareList" aria-live="polite"></ul>
+  </div>
+ </div>
+</section>
+
+<section class="section alt" id="features" aria-labelledby="features-h">
+ <div class="wrap">
+  <div class="section-head">
+   <p class="eyebrow">What's included</p>
+   <h2 id="features-h">From the last handshake to the next appointment.</h2>
+   <p class="sub">I build the whole process around your business, then show you exactly what your customers will see before launch.</p>
+  </div>
+  <div class="features">
+   <article><span class="icon" aria-hidden="true">01</span><h3>A well-timed invitation</h3><p>When a job is marked complete, the customer gets a thank-you and a personal referral link after the delay you choose.</p></article>
+   <article><span class="icon" aria-hidden="true">02</span><h3>A link that's easy to share</h3><p>Your customer decides who to forward it to. Their friend or neighbor lands on a simple page that explains how to request a visit.</p></article>
+   <article><span class="icon" aria-hidden="true">03</span><h3>A lead card with context</h3><p>See who referred the new customer, what they need, and how to reach them. You can start the call with a name they recognize.</p></article>
+   <article><span class="icon" aria-hidden="true">04</span><h3>A thank-you that closes the loop</h3><p>Once the referral is booked or completed, the person who sent it gets your thanks, plus any reward you promised.</p></article>
+   <article><span class="icon" aria-hidden="true">05</span><h3>Duplicate checks</h3><p>If the same inquiry comes through twice, it's flagged for you instead of creating a second referral reward.</p></article>
+   <article><span class="icon" aria-hidden="true">06</span><h3>Respect for your customers</h3><p>One invitation per completed job, quiet hours, and opt-outs you don't have to track by hand. You approve the wording first.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section dark" id="calculator" aria-labelledby="calc-h">
+ <div class="wrap">
+  <div class="section-head">
+   <p class="eyebrow">Referral calculator</p>
+   <h2 id="calc-h">See what referrals could mean for your shop.</h2>
+   <p class="sub">Adjust the example numbers to match your business. These are hypothetical calculations, not a forecast or a client result.</p>
+  </div>
+  <div class="calc">
+   <form id="calcForm" aria-label="Referral calculator inputs">
+    <div class="range"><label for="jobs">Completed jobs per month <output id="jobsO" for="jobs"></output></label><input id="jobs" type="range" min="0" max="300" step="5" value="80"></div>
+    <div class="range"><label for="share">Customers who share a referral link <output id="shareO" for="share"></output></label><input id="share" type="range" min="0" max="100" step="1" value="20"></div>
+    <div class="range"><label for="book">Shared links that become a booked job <output id="bookO" for="book"></output></label><input id="book" type="range" min="0" max="100" step="1" value="25"></div>
+    <div class="range"><label for="ticket">Average job value <output id="ticketO" for="ticket"></output></label><input id="ticket" type="range" min="50" max="5000" step="50" value="450"></div>
+    <div class="range"><label for="credit">Reward per booked referral <output id="creditO" for="credit"></output></label><input id="credit" type="range" min="0" max="100" step="5" value="25"></div>
+    <button type="button" class="btn dark-ghost small" id="calcReset">Reset calculator</button>
+   </form>
+   <div class="calc-out">
+    <div class="card-top"><h3>Example monthly estimate</h3><span class="tag">Example</span></div>
+    <p class="big" id="revenue"></p>
+    <p class="big-label">hypothetical monthly referral revenue</p>
+    <div class="funnel" aria-hidden="true">
+     <div><span>Completed jobs</span><div><i id="barJobs"></i></div></div>
+     <div><span>Shared links</span><div><i id="barShare"></i></div></div>
+     <div><span>Booked referrals</span><div><i id="barBook"></i></div></div>
+    </div>
+    <dl class="results">
+     <div><dt>Shared links</dt><dd id="rShare"></dd></div>
+     <div><dt>Booked referrals</dt><dd id="rBook"></dd></div>
+     <div><dt>Referral rewards</dt><dd id="rCredit"></dd></div>
+     <div><dt>Revenue less rewards & $99 monthly fee</dt><dd id="rNet"></dd></div>
+    </dl>
+    <p class="fine">Assumes each shared link produces at most one booked job. Figures can include fractions because they are averages. Before labor, materials, taxes, setup, and texting costs. Not guaranteed.</p>
+    <p class="sr" id="calcLive" aria-live="polite"></p>
+    <button type="button" class="btn red full" id="useCalc">Discuss these numbers with me</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="process" aria-labelledby="process-h">
+ <div class="wrap">
+  <div class="section-head">
+   <p class="eyebrow">How we set it up</p>
+   <h2 id="process-h">Three steps. You sign off on every message.</h2>
+  </div>
+  <ol class="process">
+   <li><span>1</span><h3>Map your customer journey</h3><p>We talk through how your team marks a job complete, where new inquiries go, and whether you want to offer a referral reward.</p></li>
+   <li><span>2</span><h3>Build and test together</h3><p>I write the messages in your style and build the referral page. You review a test referral from invitation to thank-you and approve everything before launch.</p></li>
+   <li><span>3</span><h3>Launch and keep it running</h3><p>Your team keeps marking jobs complete as usual. I handle maintenance and fixes, and you get an alert when a referred customer reaches out.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="section alt" id="pricing" aria-labelledby="price-h">
+ <div class="wrap price-wrap">
+  <div>
+   <p class="eyebrow">Pricing</p>
+   <h2 id="price-h">A straightforward setup for your business.</h2>
+   <p class="sub">We'll scope the referral system on a call. If your situation calls for something different, we can talk about the price.</p>
+   <ul class="points">
+    <li>Nationwide service</li>
+    <li>Messages and rewards customized to you</li>
+   </ul>
+  </div>
+  <div class="price-card">
+   <p class="eyebrow">Customer Referral Automation</p>
+   <p class="price-line">Starting at $1,000 setup + $99/mo, always negotiable.</p>
+   <ul class="check-list">
+    <li>Custom referral setup and live walkthrough</li>
+    <li>Contracts run for 6 months or 12 months</li>
+    <li>$99/mo covers maintenance and any additional fixes</li>
+    <li>Clients pay their own texting and phone costs separately</li>
+   </ul>
+   <a class="btn red full" href="#contact">Request a demo</a>
+   <a class="store-link" href="https://whop.com/quinten-walters" target="_blank" rel="noopener">Visit my Whop store <span aria-hidden="true">↗</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-h">
+ <div class="wrap faq-wrap">
+  <div><p class="eyebrow">FAQ</p><h2 id="faq-h">Questions before you ask your customers.</h2><p class="sub">Something else on your mind? Add it to your demo request.</p></div>
+  <div class="faqs">
+   <div class="qa"><h3><button type="button" class="qa-btn" id="fq0" aria-expanded="false" aria-controls="fa0">Will this bother my customers?<span aria-hidden="true" class="plus"></span></button></h3><div class="qa-panel" id="fa0" role="region" aria-labelledby="fq0" hidden><p>You set the delay after a completed job, the wording, and the quiet hours. Each customer gets one invitation, with no repeated nudges. Anyone who opts out is left out of future messages.</p></div></div>
+   <div class="qa"><h3><button type="button" class="qa-btn" id="fq1" aria-expanded="false" aria-controls="fa1">Do I have to offer a referral reward?<span aria-hidden="true" class="plus"></span></button></h3><div class="qa-panel" id="fa1" role="region" aria-labelledby="fq1" hidden><p>No. A simple thank-you works, too. If you choose to offer a reward, you decide what it is and when it applies. The thank-you can wait until the referred job is booked or completed.</p></div></div>
+   <div class="qa"><h3><button type="button" class="qa-btn" id="fq2" aria-expanded="false" aria-controls="fa2">How will I know who sent each new customer?<span aria-hidden="true" class="plus"></span></button></h3><div class="qa-panel" id="fa2" role="region" aria-labelledby="fq2" hidden><p>Every invitation carries its own referral link. When someone books through that link, your lead card shows the original customer, the requested service, and the next step.</p></div></div>
+   <div class="qa"><h3><button type="button" class="qa-btn" id="fq3" aria-expanded="false" aria-controls="fa3">Can I use my existing scheduling or customer list?<span aria-hidden="true" class="plus"></span></button></h3><div class="qa-panel" id="fa3" role="region" aria-labelledby="fq3" hidden><p>We start by looking at what you already use. I'll check during the mapping call whether it can send completed-job details or export them, and we'll agree on the setup before building.</p></div></div>
+   <div class="qa"><h3><button type="button" class="qa-btn" id="fq4" aria-expanded="false" aria-controls="fa4">Who pays for texts, and who approves the messages?<span aria-hidden="true" class="plus"></span></button></h3><div class="qa-panel" id="fa4" role="region" aria-labelledby="fq4" hidden><p>You pay your own texting and phone-number costs separately. You approve every message template and the timing before anything goes out.</p></div></div>
+   <div class="qa"><h3><button type="button" class="qa-btn" id="fq5" aria-expanded="false" aria-controls="fa5">What are the pricing and contract terms?<span aria-hidden="true" class="plus"></span></button></h3><div class="qa-panel" id="fa5" role="region" aria-labelledby="fq5" hidden><p>Starting at $1,000 setup + $99/mo, always negotiable. Contracts run for 6 months or 12 months. The $99/mo covers maintenance and any additional fixes. Clients pay their own texting and phone costs separately.</p></div></div>
+   <div class="qa"><h3><button type="button" class="qa-btn" id="fq6" aria-expanded="false" aria-controls="fa6">Where do you work? Can I hire you from any state?<span aria-hidden="true" class="plus"></span></button></h3><div class="qa-panel" id="fa6" role="region" aria-labelledby="fq6" hidden><p>Yes. I work with trades and service businesses across the United States, and I set each page and message up around your own service area.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section contact" id="contact" aria-labelledby="contact-h">
+ <div class="wrap contact-wrap">
+  <div>
+   <p class="eyebrow">Request a demo</p>
+   <h2 id="contact-h">Let's give your customers an easier way to refer you.</h2>
+   <p class="sub">Tell me a little about your business and the way referrals reach you today. I'll put together a walkthrough that fits.</p>
+   <p class="sub">Starting at $1,000 setup + $99/mo, always negotiable.</p>
+   <a class="inline-link" href="https://whop.com/quinten-walters" target="_blank" rel="noopener">Prefer to reach me directly? Visit my Whop store →</a>
+  </div>
+  <div class="form-card">
+   <div id="errorSummary" class="error-summary" role="alert" tabindex="-1" hidden></div>
+   <form id="demoForm" novalidate>
+    <p class="fine">All fields are required unless marked optional.</p>
+    <div class="two">
+     <div class="field"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" required maxlength="80" aria-describedby="eName"><p class="err" id="eName"></p></div>
+     <div class="field"><label for="fBiz">Business name</label><input id="fBiz" name="business" autocomplete="organization" required maxlength="100" aria-describedby="eBiz"><p class="err" id="eBiz"></p></div>
+    </div>
+    <div class="two">
+     <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required aria-describedby="eEmail"><p class="err" id="eEmail"></p></div>
+     <div class="field"><label for="fPhone">Phone <span>(optional)</span></label><input id="fPhone" name="phone" type="tel" autocomplete="tel" aria-describedby="ePhone"><p class="err" id="ePhone"></p></div>
+    </div>
+    <div class="two">
+     <div class="field"><label for="fTrade">Trade</label>
+      <select id="fTrade" name="trade" required aria-describedby="eTrade"><option value="">Choose a trade</option><option>Plumbing</option><option>Heating & cooling</option><option>Electrical</option><option>Roofing</option><option>House cleaning</option><option>Landscaping</option><option>Other service business</option></select>
+      <p class="err" id="eTrade"></p>
+     </div>
+     <div class="field"><label for="fState">State or district</label><select id="fState" name="state" autocomplete="address-level1" required aria-describedby="eState"><option value="">Choose a location</option></select><p class="err" id="eState"></p></div>
+    </div>
+    <div class="field"><label for="fNotes">How do referrals reach you today?</label><textarea id="fNotes" name="notes" rows="4" required maxlength="1200" placeholder="For example: customers mention us to neighbors, but I don't always know who sent them." aria-describedby="eNotes"></textarea><p class="err" id="eNotes"></p></div>
+    <div class="field"><label class="consent" for="fAck"><input type="checkbox" id="fAck" required aria-describedby="eAck"><span>I understand this is a demo form and no information will be sent.</span></label><p class="err" id="eAck"></p></div>
+    <button class="btn red full" type="submit">Request my demo →</button>
+    <p class="fine form-note">Demo form: nothing is sent or stored from this page.</p>
+   </form>
+   <div class="confirm" id="confirm" hidden tabindex="-1" role="status">
+    <span class="confirm-icon" aria-hidden="true">✓</span>
+    <h3 id="confirmTitle">Your example request is ready.</h3>
+    <p id="confirmDetails"></p>
+    <p>This is a demo form, so nothing was sent or stored. To reach me directly, use my Whop store.</p>
+    <a class="btn red full" href="https://whop.com/quinten-walters" target="_blank" rel="noopener">Go to whop.com/quinten-walters</a>
+    <button type="button" class="btn ghost full" id="another">Start another demo request</button>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="footer"><div class="wrap footer-in">
+ <div><a class="brand" href="#top"><span class="logo" aria-hidden="true">QW</span><span>Quinten Walters<small>Websites & automations nationwide</small></span></a></div>
+ <p>Tavrennel Home Services is a fictional example business. All people, messages, rewards, and calculator figures shown as examples are for demonstration only. This is a demo, not a client result.</p>
+ <div class="footer-links"><a href="https://whop.com/quinten-walters" target="_blank" rel="noopener">Whop store</a><a href="#top">Back to top ↑</a></div>
+</div></footer>
+<noscript><p class="noscript">Enable JavaScript to use the interactive examples on this demo page.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
