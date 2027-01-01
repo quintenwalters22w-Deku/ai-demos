@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Countertop Change-Order Approvals — Interactive Demo (Brivvolet Stoneworks, example)</title>
+<meta name="description" content="Interactive demo for countertop fabricators: turn last-minute kitchen changes into a priced change order, collect customer approval, and release the job to the cutting station only after approval.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the interactive demo</a>
+<p class="banner"><b>Interactive demo.</b> Brivvolet Stoneworks is a fictional example business. Every customer, project, price, date and number here is an example.</p>
+<header class="site-head">
+ <div class="wrap head-in">
+  <a class="brand" href="#top" aria-label="Brivvolet Stoneworks (example) home"><span class="mark" aria-hidden="true">B</span><span><b>BRIVVOLET</b><small>Stoneworks · example business</small></span></a>
+  <button id="menuBtn" class="menu" type="button" aria-expanded="false" aria-controls="nav"><span>Menu</span><span aria-hidden="true">☰</span></button>
+  <nav id="nav" aria-label="Page sections">
+   <a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#calc">Office-time calculator</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="nav-cta" href="#contact">Get this setup</a>
+  </nav>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-in">
+  <div class="hero-copy">
+   <p class="eyebrow">Change-order automation for countertop fabricators · demo</p>
+   <h1>They changed their minds.<br><em>Get it approved before you cut.</em></h1>
+   <p class="lede">A customer falls for a different slab the day after the template visit. This automation prices the change, sends a clear approval request, follows up politely, and holds the slab until the customer signs off.</p>
+   <div class="actions"><a class="btn primary" href="#demo">Try a change order <span aria-hidden="true">↓</span></a><a class="btn ghost light" href="#how">See how it works</a></div>
+   <ul class="hero-points" aria-label="Demo safeguards">
+    <li><b>01</b> Price and schedule in one message</li>
+    <li><b>02</b> Only the latest version counts</li>
+    <li><b>03</b> STOP and quiet hours respected</li>
+   </ul>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+   <div class="arch arch-back"></div>
+   <div class="arch arch-front"><div class="slab emerald"></div></div>
+   <div class="slab-panel ivory"><span>01 / Cloud Ivory</span></div>
+   <div class="slab-panel green"><span>02 / Forest Vein</span></div>
+   <div class="hero-ticket">
+    <div class="ticket-top"><span>CHANGE ORDER · EXAMPLE</span><span class="ticket-badge">Approved</span></div>
+    <b>Maple Street kitchen</b>
+    <p>Cloud Ivory → Forest Vein + waterfall end</p>
+    <div class="ticket-bottom"><span>Version 1 · example total</span><strong>$6,064</strong></div>
+   </div>
+   <span class="art-caption">Example kitchen · fictional project</span>
+  </div>
+ </div>
+</section>
+
+<div class="strip"><div class="wrap"><span>Template complete</span><i aria-hidden="true">→</i><span>Customer requests a change</span><i aria-hidden="true">→</i><span>Approval recorded</span><i aria-hidden="true">→</i><span>Ready for the saw</span></div></div>
+
+<section class="section" id="demo" aria-labelledby="demoTitle">
+ <div class="wrap">
+  <div class="sec-head"><div><p class="kicker">Live demo · runs entirely in your browser</p><h2 id="demoTitle">One kitchen. A few last-minute ideas.</h2></div><p>Pick an example project and adjust the changes, or watch the whole flow play out. No messages are sent, and nothing leaves your browser.</p></div>
+  <p class="label" id="scLabel">Choose an example project</p>
+  <div class="scenarios" id="scenarios" role="group" aria-labelledby="scLabel"></div>
+
+  <div class="toolbar">
+   <button class="btn primary sm" id="autoBtn" type="button">▶ Auto-play this project</button>
+   <button class="btn ghost sm" id="stepBtn" type="button">Next step →</button>
+   <button class="btn ghost sm" id="resetBtn" type="button">↺ Reset project</button>
+   <label class="check"><input type="checkbox" id="fast"> Fast mode</label>
+   <p class="clock">Example clock <b id="clock">Mon 10:00 AM</b></p>
+  </div>
+  <ol class="progress" id="progress" aria-label="Change-order progress">
+   <li data-p="0"><span>1</span>Change requested</li>
+   <li data-p="1"><span>2</span>Priced and checked</li>
+   <li data-p="2"><span>3</span>Customer decision</li>
+   <li data-p="3"><span>4</span>Final record</li>
+  </ol>
+  <p class="status-line" id="status" role="status" aria-live="polite"></p>
+
+  <div class="workspace">
+   <div class="left-stack">
+    <article class="card">
+     <div class="card-head"><div><p class="mini">Shop worksheet · example</p><h3 id="projectTitle">Maple Street kitchen</h3></div><span class="badge" id="version">Draft v1</span></div>
+     <blockquote id="request"></blockquote>
+     <div class="preview">
+      <svg id="preview" viewBox="0 0 600 265" role="img" aria-labelledby="svgTitle svgDesc">
+       <title id="svgTitle">Example kitchen countertop preview</title>
+       <desc id="svgDesc">Illustration of the proposed kitchen changes</desc>
+       <defs>
+        <pattern id="baseStone" width="180" height="100" patternUnits="userSpaceOnUse"><rect width="180" height="100" fill="#e9e2d2"/><path d="M-10 70 C40 40 55 85 95 45 S150 10 190 25 M20 100 C65 65 90 90 130 60" fill="none" stroke="#c7bca8" stroke-width="2"/></pattern>
+        <pattern id="newStone" width="180" height="100" patternUnits="userSpaceOnUse"><rect width="180" height="100" fill="#174d40"/><path d="M-10 70 C40 40 55 85 95 45 S150 10 190 25 M20 100 C65 65 90 90 130 60 M100 0 C110 30 160 50 180 100" fill="none" stroke="#c9b98d" stroke-width="1.6" opacity=".75"/></pattern>
+       </defs>
+       <rect width="600" height="265" rx="12" fill="#f1ece1"/>
+       <path d="M0 220 H600 M0 0V265" stroke="#ded5c5"/>
+       <g id="backsplash"></g>
+       <g fill="#d6c9b2" stroke="#b7a98f"><path d="M70 110 L530 110 L530 133 L70 133Z"/></g>
+       <g id="rear"></g>
+       <g id="island"></g>
+       <g id="faucet" fill="none" stroke="#8e623d" stroke-width="5" stroke-linecap="round"><path d="M435 104 V85 Q435 68 449 68 Q463 68 463 84 V89"/></g>
+       <text x="20" y="248" fill="#49483e" font-family="sans-serif" font-size="13">Illustrative kitchen preview · example</text>
+       <text id="svgLabel" x="580" y="248" text-anchor="end" fill="#49483e" font-family="sans-serif" font-size="13">Proposed</text>
+      </svg>
+     </div>
+     <fieldset id="options"><legend>Requested changes <span>(example prices)</span></legend><div id="optionList" class="options"></div></fieldset>
+     <p class="fine" id="optionHint">Select or clear changes to update the preview and price.</p>
+     <table class="prices">
+      <caption class="sr">Example change-order pricing</caption>
+      <tbody id="priceRows"></tbody>
+      <tfoot><tr><th scope="row">Total <small>(example)</small></th><td id="total">—</td></tr></tfoot>
+     </table>
+    </article>
+
+    <article class="card settings">
+     <div class="card-head"><div><p class="mini">Shop rules · example</p><h3>Decide where a person steps in</h3></div></div>
+     <div class="settings-grid">
+      <label for="threshold">Require owner review when added cost is over
+       <select id="threshold"><option value="0">Every change needs review</option><option value="500">$500 (example)</option><option value="1000" selected>$1,000 (example)</option><option value="2000">$2,000 (example)</option></select>
+      </label>
+      <label class="check timing"><input type="checkbox" id="late"> Start with a late-night request (9:40 PM)</label>
+     </div>
+     <p class="fine">Rules can be changed before a request is sent. Late messages wait until 8:00 AM. Customers have agreed to receive texts in these examples.</p>
+    </article>
+   </div>
+
+   <div class="right-stack">
+    <article class="card customer">
+     <div class="card-head"><div><p class="mini">Customer conversation · example</p><h3 id="customerTitle">Elena V.</h3></div><span class="badge" id="stateBadge">Draft</span></div>
+     <div id="messages" class="messages" role="log" aria-live="polite" aria-label="Simulated customer messages" tabindex="0"></div>
+     <form id="replyForm" class="reply" autocomplete="off">
+      <label class="sr" for="replyInput">Type a customer reply</label>
+      <input id="replyInput" maxlength="80" placeholder="Type APPROVE, REVISE, DECLINE or STOP" aria-describedby="replyHelp">
+      <button class="btn primary sm" type="submit">Send</button>
+     </form>
+     <p class="fine" id="replyHelp">Simulated reply. Use APPROVE, REVISE, DECLINE or STOP.</p>
+    </article>
+    <article class="card action-card">
+     <p class="mini">Your turn</p>
+     <h3 id="actionTitle">Send the change order</h3>
+     <p id="actionText"></p>
+     <div id="actionButtons" class="action-buttons"></div>
+    </article>
+    <article class="cutting" id="cutting">
+     <div class="cut-icon" aria-hidden="true">◇</div>
+     <div><p class="mini">Cutting station · example</p><h3 id="cutTitle">On hold</h3><p id="cutText"></p></div>
+    </article>
+   </div>
+  </div>
+
+  <div class="lower">
+   <article class="card">
+    <div class="card-head"><div><p class="mini">Every decision recorded</p><h3>Shop activity <small>(example)</small></h3></div><button type="button" class="btn ghost sm" id="downloadBtn" disabled>Download record</button></div>
+    <ol class="timeline" id="timeline" aria-label="Shop activity timeline"></ol>
+   </article>
+   <article class="card">
+    <div class="card-head"><div><p class="mini">This browser session</p><h3>Completed demo runs <small>(example)</small></h3></div><button type="button" class="text-btn" id="clearBtn">Clear</button></div>
+    <div class="kpis">
+     <div><b id="kApproved">0</b><span>Changes approved</span></div>
+     <div><b id="kAdded">$0</b><span>Approved additions (example)</span></div>
+     <div><b id="kOriginal">0</b><span>Original kept</span></div>
+     <div><b id="kHeld">0</b><span>Handed to owner</span></div>
+    </div>
+    <ul id="history" class="history"><li class="muted">Finish a project to add its example result here.</li></ul>
+    <p class="fine">Each completed demo run is counted once. Resets and switching projects do not count unfinished runs.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section dark" id="how" aria-labelledby="howTitle">
+ <div class="wrap">
+  <div class="sec-head"><div><p class="kicker">How it works</p><h2 id="howTitle">From “actually, can we…”<br>to a clear go-ahead.</h2></div><p>The shop, the customer and the installer all work from the same version of the order.</p></div>
+  <ol class="how-grid">
+   <li><span>01</span><h3>Capture the change</h3><p>Your installer or showroom notes the new material, edge or extra detail. The original order stays saved for comparison.</p></li>
+   <li><span>02</span><h3>Price it and check the rules</h3><p>The automation calculates the added cost and extra days. Larger changes wait for the owner before reaching the customer.</p></li>
+   <li><span>03</span><h3>Ask, revise, remind</h3><p>The customer approves, asks for a revision or keeps the original. A revision creates a new version. Two unanswered reminders lead to a personal follow-up.</p></li>
+   <li><span>04</span><h3>Release the right job</h3><p>The cutting station gets the approved version and updated install date. Until a decision is recorded, the job stays on hold.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="section" id="calc" aria-labelledby="calcTitle">
+ <div class="wrap calc">
+  <div>
+   <p class="kicker">Office-time calculator · example</p>
+   <h2 id="calcTitle">How much time goes into chasing approvals?</h2>
+   <p class="muted">Adjust the numbers to match your fabrication shop. The result is an illustration based on your inputs, not a promised saving.</p>
+   <div class="sliders">
+    <label for="cJobs">Change requests per month <output id="oJobs">16</output></label><input type="range" id="cJobs" min="1" max="80" value="16">
+    <label for="cManual">Minutes of manual work per change <output id="oManual">30 min</output></label><input type="range" id="cManual" min="5" max="90" step="5" value="30">
+    <label for="cAuto">Minutes still needed with automation <output id="oAuto">8 min</output></label><input type="range" id="cAuto" min="1" max="90" value="8">
+    <label for="cRate">Hourly office cost <output id="oRate">$30</output></label><input type="range" id="cRate" min="15" max="100" value="30">
+   </div>
+  </div>
+  <div class="calc-result" aria-live="polite">
+   <p class="mini">Example monthly estimate</p>
+   <b class="big" id="rHours">—</b><p>hours freed up per month (example)</p>
+   <div class="calc-row"><span>Manual office time</span><strong id="rManual">—</strong></div>
+   <div class="calc-row"><span>Office time with automation</span><strong id="rAuto">—</strong></div>
+   <div class="calc-row"><span>Value of time freed up (example)</span><strong id="rValue">—</strong></div>
+   <p class="fine">Time value is not the same as cash savings. Actual effort depends on your workflow.</p>
+   <a class="btn peach" id="calcCta" href="#contact">Discuss my shop's numbers →</a>
+  </div>
+ </div>
+</section>
+
+<section class="section tint" id="pricing" aria-labelledby="priceTitle">
+ <div class="wrap">
+  <div class="price-card">
+   <div><p class="kicker">Pricing</p><h2 id="priceTitle">Set up around the way your shop works.</h2><p>For countertop fabricators and other trade businesses across the country.</p></div>
+   <div><p class="price-line">Starting at $1,000 setup + $99/mo, always negotiable.</p><ul><li>Your materials, prices, approval limits and message wording</li><li>$99/mo covers maintenance and any additional fixes</li><li>6-month or 12-month contracts</li><li>Texting and phone-number costs are paid separately</li></ul><a class="btn primary" href="#contact">Talk through your workflow</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faqTitle">
+ <div class="wrap narrow">
+  <div class="sec-head center"><div><p class="kicker">FAQ</p><h2 id="faqTitle">Questions from the fabrication floor</h2></div></div>
+  <div class="faq">
+   <details><summary>What if the customer never replies?</summary><p>In this example, the customer receives the initial request and up to two reminders. The owner then takes over, and the job remains on hold. Silence never counts as approval.</p></details>
+   <details><summary>What happens when a customer changes the change?</summary><p>A new version replaces the old one and goes through the same owner-review rules. Approvals for earlier versions are ignored, so the saw only receives the current decision.</p></details>
+   <details><summary>Can the customer keep the original order?</summary><p>Yes. If they decline the change, the original approved order is released without the added cost or extra days.</p></details>
+   <details><summary>What if someone replies STOP late at night?</summary><p>Opt-outs take effect immediately and stop all further automated messages. New requests and reminders created during quiet hours wait until morning.</p></details>
+   <details><summary>Can this work with our own material prices?</summary><p>Yes. The options, pricing rules, owner-review threshold and follow-up schedule can be adapted to your shop. Complex custom cuts can always be routed to a person.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="section dark" id="contact" aria-labelledby="contactTitle">
+ <div class="wrap contact">
+  <div><p class="kicker">Get this for your shop</p><h2 id="contactTitle">Make the next change order the easy one.</h2><p>Tell Quinten how your team handles changes today. He can walk you through a version built around your projects.</p>
+   <ul class="contact-list"><li><a href="tel:+15204740291">Call 520-474-0291</a></li><li><a href="sms:+15204740291">Text 520-474-0291</a></li><li><a href="mailto:QuintenWalters22@outlook.com">QuintenWalters22@outlook.com</a></li></ul>
+   <p>Starting at $1,000 setup + $99/mo, always negotiable.</p>
+  </div>
+  <form class="card form" id="demoForm" novalidate>
+   <h3>Request a demo <small>(example form)</small></h3>
+   <p class="fine">This form only demonstrates validation. Nothing you enter is sent or saved.</p>
+   <label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" required aria-describedby="eName"><p class="err" id="eName"></p>
+   <label for="fBiz">Business name</label><input id="fBiz" name="biz" autocomplete="organization" required aria-describedby="eBiz"><p class="err" id="eBiz"></p>
+   <label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" required aria-describedby="ePhone"><p class="err" id="ePhone"></p>
+   <label for="fMsg">How do you handle changes now? <span>(optional)</span></label><textarea id="fMsg" name="msg" rows="3"></textarea>
+   <button class="btn primary" type="submit">Try submitting the demo form</button>
+   <div id="confirm" class="confirm" role="status" hidden>Thanks, this is a demo form. Nothing was sent. To reach Quinten, call or text 520-474-0291 or email QuintenWalters22@outlook.com.</div>
+  </form>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><p><b>Brivvolet Stoneworks</b> is a fictional example business created for this demo. Customers, conversations, projects, prices, schedules and totals are example content. This is a demo, not a client result.</p><p>Demo built by Quinten Walters · <a href="https://whop.com/quinten-walters">More from Quinten</a> · <a href="#top">Back to top ↑</a></p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
